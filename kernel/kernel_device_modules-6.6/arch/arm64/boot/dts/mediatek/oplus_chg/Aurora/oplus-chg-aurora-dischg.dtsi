@@ -1,0 +1,52 @@
+&uart0 {
+	pinctrl-names = "uart0_rx_gpio", "uart0_tx_gpio";
+	pinctrl-0 = <&uart0_rx_gpio_input>;
+	pinctrl-1 = <&uart0_tx_gpio_input>;
+	status = "okay";
+
+	txpin = <160>;
+	rxpin = <161>;
+};
+
+&pio {
+	uart0_rx_gpio_input: uart0_rx_gpio {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO161__FUNC_GPIO161>;
+			input-enable;
+			bias-disable;
+		};
+	};
+
+	uart0_tx_gpio_input: uart0_tx_gpio {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO160__FUNC_GPIO160>;
+			input-enable;
+			bias-disable;
+		};
+	};
+};
+
+&ssusb {
+	maximum-speed = "high-speed";
+};
+
+&u2port0 {
+	mediatek,eye-vrt = <7>;
+	mediatek,eye-term = <7>;
+	mediatek,rev6 = <3>;
+	mediatek,eye-vrt-host = <7>;
+	mediatek,eye-term-host = <7>;
+	mediatek,rev6-host = <3>;
+	mediatek,discth = <0xb>;
+};
+
+&mt6379_eusb2_repeater {
+	mediatek,vrt-sel = <0x4>;
+	mediatek,pre-emphasis = <0x2>;
+	mediatek,host-vrt-sel = <0x4>;
+	mediatek,host-pre-emphasis = <0x2>;
+};
+
+&extcon_usb {
+	vbus-current = <1300000>;
+};

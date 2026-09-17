@@ -1,0 +1,5 @@
+config SND_SOC_OPLUS_PA_MANAGER
+        tristate "SoC Audio for oplus pa manager"
+        default n
+        help
+          This option enables support for oplus pa manager.

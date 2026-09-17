@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (C) 2021 MediaTek Inc.
+ */
+
+&pio {
+	 sgm38121_default: state_default_a {
+		pins_cmd_dat {
+			pinmux =<PINMUX_GPIO79__FUNC_GPIO79>;  //Camera_VDD_3P0_EN
+		};
+	 };
+	// pull up to enable dvdd supply
+	sgm38121_reset_high: state_reset_high_a {
+		pins_cmd_dat {
+			pinmux =<PINMUX_GPIO79__FUNC_GPIO79>;  //Camera_VDD_3P0_EN
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	i2c_state: i2c_state {
+ 		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO137__FUNC_SCL0>,
+			<PINMUX_GPIO138__FUNC_SDA0>;
+			bias-pull-up;
+ 		};
+ 	};
+};
+
+&i2c0 {
+	clock-frequency = <400000>;
+	sgm38121@28 {
+		compatible = "sgm38121-pmic";
+		reg = <0x28>;
+		pinctrl-names = "default", "reset_high", "i2c_state";
+		pinctrl-0 = <&sgm38121_default>;
+		pinctrl-1 = <&sgm38121_reset_high>;
+		pinctrl-2 = <&i2c_state>;
+		regulators {
+			sgm38121_dvdd1:ONLDO1 {
+				regulator-name = "sgm38121_dvdd1";
+				regulator-min-microvolt = <528000>;
+				regulator-max-microvolt = <1504000>;
+			};
+			sgm38121_dvdd2:ONLDO2 {
+				regulator-name = "sgm38121_dvdd2";
+				regulator-min-microvolt = <528000>;
+				regulator-max-microvolt = <1504000>;
+			};
+			sgm38121_avdd1:ONLDO3 {
+				regulator-name = "sgm38121_avdd1";
+				regulator-min-microvolt = <1504000>;
+				regulator-max-microvolt = <3424000>;
+			};
+			sgm38121_avdd2:ONLDO4 {
+				regulator-name = "sgm38121_avdd2";
+				regulator-min-microvolt = <1504000>;
+				regulator-max-microvolt = <3424000>;
+			};
+		};
+	};
+};
+
+
+

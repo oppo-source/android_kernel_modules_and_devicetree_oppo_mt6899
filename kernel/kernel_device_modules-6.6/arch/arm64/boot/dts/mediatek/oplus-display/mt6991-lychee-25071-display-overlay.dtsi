@@ -1,0 +1,106 @@
+#include "mt6991-dsi-display-conf.h"
+#include "panel-aa630-p-3-a0020-dsi-cmd-ext-params.dtsi"
+#include "panel-aa630-p-3-2-a0041-dsi-cmd-ext-params.dtsi"
+
+&dsi0 {
+	panel_aa630_p_3_a0020_dsi_cmd: oplus,panel_aa630_p_3_a0020_dsi_cmd {};
+	panel_aa630_p_3_2_a0041_dsi_cmd: oplus,panel_aa630_p_3_2_a0041_dsi_cmd {};
+};
+
+#include "panel-aa630-p-3-a0020-dsi-cmd.dtsi"
+#include "panel-aa630-p-3-2-a0041-dsi-cmd.dtsi"
+
+&mtk_leds {
+	status = "okay";
+
+	backlight {
+		label = "lcd-backlight";
+		led_mode = <4>;
+		min-brightness = <153>;
+		max-brightness = <4094>;
+		min-hw-brightness = <153>;
+		max-hw-brightness = <4094>;
+		oplus-brightness-default-percent = <35>;
+		oplus-brightness-normal-max = <3088>;
+		led-bits = <13>;
+		trans-bits = <13>;
+		default-state = "oplus";
+	};
+};
+
+&dsi0 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	/* choose second panel which support spr */
+	switch-spr = <1>;
+	/* choose MTK SPR IP */
+	spr-ip-type = <0>;
+	panel3@2 {
+		compatible = "oplus_display_dsi_primary";
+		reg = <1>;
+		vddio-supply = <&mt6373_vcn18io>;
+		vci-supply = <&mt6373_vmc>;
+		pinctrl-names = "default";
+		port {
+			oplus_panel_in1: endpoint {
+				remote-endpoint = <&oplus_dsi_out1>;
+			};
+		};
+	};
+
+	panel5@4 {
+		compatible = "oplus_display_dsi_primary";
+		reg = <2>;
+		vddio-supply = <&mt6373_vcn18io>;
+		vci-supply = <&mt6373_vmc>;
+		pinctrl-names = "default";
+		port {
+			oplus_panel_in2: endpoint {
+				remote-endpoint = <&oplus_dsi_out2>;
+			};
+		};
+	};
+
+	ports {
+		port {
+			oplus_dsi_out1: endpoint {
+				remote-endpoint = <&oplus_panel_in1>;
+			};
+			oplus_dsi_out2: endpoint2 {
+				remote-endpoint = <&oplus_panel_in2>;
+			};
+		};
+	};
+};
+
+&dsi0 {
+	dsi_panel_pwr_supply: oplus,dsi_panel_pwr_supply {
+		oplus,panel-supply-entry@0 {
+			reg = <0>;
+			oplus,supply-name = "vddio";
+			oplus,supply-type = <OPLUS_SUPPLY_TYPE_LDO>;
+			oplus,supply-min-voltage = <1800000>;
+			oplus,supply-max-voltage = <1800000>;
+		};
+		oplus,panel-supply-entry@1 {
+			reg = <1>;
+			oplus,supply-name = "pmic_reset";
+			oplus,supply-type = <OPLUS_SUPPLY_TYPE_GPIO>;
+			oplus,supply-gpios = <&pio 91 0>;
+	};
+		oplus,panel-supply-entry@2 {
+			reg = <2>;
+			oplus,supply-name = "vddr";
+			oplus,supply-type = <OPLUS_SUPPLY_TYPE_GPIO>;
+			oplus,supply-gpios = <&pio 175 0>;
+		};
+		oplus,panel-supply-entry@3 {
+			reg = <3>;
+			oplus,supply-name = "vci";
+			oplus,supply-type = <OPLUS_SUPPLY_TYPE_LDO>;
+			oplus,supply-min-voltage = <3000000>;
+			oplus,supply-max-voltage = <3000000>;
+		};
+	};
+};

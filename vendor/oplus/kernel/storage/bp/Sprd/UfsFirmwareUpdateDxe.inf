@@ -1,0 +1,75 @@
+#
+#  UfsFirmwareUpdateDxe INF file
+#
+#  Copyright (c) 2023-2026, OPLUS. All rights reserved.
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+#  Description:
+#    UFS Field Firmware Update (FFU) DXE Driver.
+#    Performs UFS firmware upgrade from partition using UfsLib.
+#**/
+
+#==============================================================================
+#                              EDIT HISTORY
+#
+#
+# when         who           what, where, why
+# ----------   -----------   -------------------------------------------------
+# 2026/01/28   zhoumaowei    Refactor to use sprd_ufs_ffu_from_partition directly
+# 2023/05/26   zhoumaowei    Add UfsFirmwareUpdateDxe for ufs drivers
+#
+#==============================================================================
+
+[Defines]
+  INF_VERSION                       = 0x00010005
+  BASE_NAME                         = UfsFirmwareUpdateDxe
+  FILE_GUID                         = 22547C02-E147-4D30-EFE2-E2BD1C8EA589
+  MODULE_TYPE                       = DXE_DRIVER
+  VERSION_STRING                    = 2.0
+  ENTRY_POINT                       = ufs_firmware_update_entry
+
+
+[BuildOptions.AARCH64]
+  GCC:*_*_*_CC_FLAGS = -Wno-missing-field-initializers -Wno-missing-braces -Wno-unused-but-set-variable -I$(WORKSPACE)/SprdPkg/Library/UfsLib
+
+[Sources.common]
+  UfsFirmwareUpdateDxe.c
+  ufs_upgrade.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  SprdPkg/Common.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  DebugLib
+  PcdLib
+  CommonLib
+  CommonPartitionLib
+  UfsLib
+  PmicApiLib
+
+[Guids]
+
+[Protocols]
+  gSprdPmicResetProtocolGuid
+  gSprdUfsDeviceInfoProtocolGuid
+
+[Pcd]
+  gSprdPlatformTokenSpaceGuid.PcdRebootReg
+
+# Align with OcdtDxe: dispatch only when BlockIo+PartitionInfo+DiskIo exist.
+# PartitionInfo is installed by PartitionDxe on partition child handles, so
+# when this driver runs, GPT partition handles (e.g. oplusreserve1) already exist.
+# PmicReset is located at runtime when reboot is needed (PmicResetApiLib).
+[Depex]
+  gEfiBlockIoProtocolGuid AND
+  gEfiPartitionInfoProtocolGuid AND
+  gEfiDiskIoProtocolGuid

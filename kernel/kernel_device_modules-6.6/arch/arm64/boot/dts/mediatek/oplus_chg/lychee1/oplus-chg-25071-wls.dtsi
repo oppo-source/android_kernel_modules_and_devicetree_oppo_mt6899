@@ -1,0 +1,1293 @@
+//#ifdef OPLUS_FEATURE_CHG_BASIC /* BSP.CHG.Basic, 2023/10/30, sjc Add for wls charging */
+&charger {
+	oplus,wls_boost_vol_start_mv = <7000>;
+	oplus,wls_boost_vol_max_mv = <7000>;
+};
+
+&soc {
+	oplus_chg_wls: oplus,chg_wls {
+		status = "ok";
+		compatible = "oplus,chg_wls";
+
+		oplus,rx_ic = <&oplus_virtual_rx>;
+		oplus,nor_ic = <&oplus_virtual_buck>;
+		oplus,fast_ic = <&oplus_wls_virtual_cp>;
+
+		oplus,support_fastchg;
+		oplus,support_epp_plus;
+		oplus,support_wls_chg_bcc;
+		oplus,support_acdrv_no_ext_boost;
+
+		oplus,max-voltage-mv = <4550>;
+		oplus,fastchg_curr_max_ma = <5000>;
+		oplus,verity_curr_max_ma = <5000>;
+		oplus,wls-fast-chg-call-on-curr-ma = <600>;
+		oplus,wls-fast-chg-camera-on-curr-ma = <600>;
+		oplus,wls_power_mw = <50000>;
+		oplus,wls_phone_id = <0x32>;
+		oplus,wls-bcc-fcc-to-icl-factor = <2>;
+		oplus,little_warm_batt_temp = <350>;
+		oplus,wls_boost_curr_limit_ma = <1500>;
+		oplus,rx_protocol_version = <31>;
+		oplus,rx_coil = <48>;
+		oplus,vbridge_ratio = <40>;
+		oplus,magcvr_vbridge_ratio = <40>;
+		oplus,non_mag_power_mw = <20000>;
+		/*
+		 * | temp_min | temp_max | target_curr_ma(mA) |
+		 *
+		 * temp_min: Switch to the previous level when the temperature is lower
+		 *           than this value. If it is 0, do not switch.
+		 * temp_max: Switch to the next level when the temperature is greater
+		 *           than this value
+		 */
+		oplus,epp_plus-skin-step = <0 360 1700
+					    350 380 1700
+					    360 390 1700
+					    370 410 1700>;
+		oplus,epp-skin-step = <0 390 1500
+				       360 400 1500>;
+		oplus,bpp-skin-step = <0 390 750
+				       370 400 750>;
+		oplus,epp_plus-led-on-skin-step = <0 390 1700
+						   380 500 1700>;
+		oplus,epp-led-on-skin-step = <0 390 1500
+					      380 500 1500>;
+
+		/*
+		 * | cool_temp | heat_temp | curr_data | heat_next_index | cool_next_index |
+		 */
+		oplus,wls-fast-chg-led-off-strategy-data = <0 410 5000 1 0
+							    390 450 2400 1 0>;
+		oplus,wls-fast-chg-led-on-strategy-data = <0 340 5000 1 0
+							   330 360 2000 2 0
+							   350 380 1600 3 1
+							   370 400 1200 3 2>;
+
+		oplus,iclmax-ma = <300 750 750 750 750 750 750 750 750 300    /*wls-bpp(mA)*/
+				   600 800 1500 1500 1500 1500 1500 1500 800 600    /*wls-epp(mA)*/
+				   600 800 1700 1700 1700 1700 1700 1700 800 600    /*wls-epp-plus(mA)*/
+				   600 750 1800 1800 1800 1800 1800 1800 750 600    /*wls-airvooc(mA)*/
+				   600 800 2000 2500 5000 5000 5000 5000 800 600>;  /*wls-airsvooc(mA)*/
+		oplus,iclmax-batt-high-ma = <300 400 750 750 750 750 750 750 750 300    /*wls-bpp(mA)*/
+					     600 500 800 1500 1500 1500 1500 1500 800 600    /*wls-epp(mA)*/
+					     600 500 800 1700 1700 1700 1700 1700 800 600    /*wls-epp-plus(mA)*/
+					     600 400 750 1800 1800 1800 1800 1800 750 600    /*wls-airvooc(mA)*/
+					     600 400 2000 2500 5000 5000 5000 5000 800 600>;  /*wls-airsvooc(mA)*/
+
+		/*
+		 * | temp_min | temp_max | target_curr_ma | vol_max_mv | need wait |
+		 * temp_min/temp_max: not use here
+		 * target_curr_ma: wls icl when vbat < vol_max_mv
+		 * vol_max_mv: the last value is always 5000mV(must be greater than the max-vbat)
+		 * need wait: not use here
+		 */
+		non-ffc-bpp =		<0 0 750  5000 0>;
+		non-ffc-epp =		<0 0 1500  4390 0
+					0 0 800  5000 0>;
+		non-ffc-epp-plus =	<0 0 1700 4360 0
+					0 0 1600  4390 0
+					0 0 800  5000 0>;
+		non-ffc-airvooc =	<0 0 2000  4380 0
+					0 0 800  5000 0>;
+		non-ffc-airsvooc =	<0 0 2000  4380 0
+					0 0 800  5000 0>;
+		/*
+		 * | temp_min | temp_max | target_curr_ma | vol_max_mv | need wait |
+		 * temp_min: Switch to the previous level when the temperature is lower
+		 *           than this value. If it is 0, do not switch.
+		 * temp_max: Switch to the next level when the temperature is higher
+		 *           than this value
+		 * target_curr_ma: wls icl when vbat > vol_max_mv
+		 * vol_max_mv: Maximum battery voltage.
+		 * need wait: not use here
+		 */
+		cv-bpp = 	<(-100) 0 303 4465 0
+				0 350 400 4465 0
+				350 450 400 4450 0
+				450 530 400 4100 0>;
+		cv-epp =	<(-100) 0 277 4465 0
+				0 50 527 4465 0
+				50 350 600 4465 0
+				350 450 600 4450 0
+				450 530 600 4100 0>;
+		cv-epp-plus =	<(-100) 0 277 4465 0
+				0 50 527 4465 0
+				50 350 600 4465 0
+				350 450 600 4450 0
+				450 530 600 4100 0>;
+		cv-airvooc =	<(-100) 0 260 4465 0
+				0 50 494 4465 0
+				50 350 600 4465 0
+				350 450 600 4450 0
+				450 530 600 4100 0>;
+		cv-airsvooc =	<(-100) 0 260 4465 0
+				0 50 494 4465 0
+				50 350 600 4465 0
+				350 450 600 4450 0
+				450 530 600 4100 0>;
+
+		cv-bpp-high-batt = 	<(-100) 0 303 4465 0
+				0 350 400 4465 0
+				350 450 400 4450 0
+				450 530 400 4100 0>;
+		cv-epp-high-batt =	<(-100) 0 277 4465 0
+				0 50 527 4465 0
+				50 350 600 4465 0
+				350 450 600 4450 0
+				450 530 600 4100 0>;
+		cv-epp-plus-high-batt =	<(-100) 0 277 4465 0
+				0 50 527 4465 0
+				50 350 600 4465 0
+				350 450 600 4450 0
+				450 530 600 4100 0>;
+		cv-airvooc-high-batt =	<(-100) 0 260 4465 0
+				0 50 494 4465 0
+				50 350 600 4465 0
+				350 450 600 4450 0
+				450 530 600 4100 0>;
+		cv-airsvooc-high-batt =	<(-100) 0 260 4465 0
+				0 50 494 4465 0
+				50 350 600 4465 0
+				350 450 600 4450 0
+				450 530 600 4100 0>;
+
+		oplus,cool-down-12v-thr = <2>;//switch to 5.5V level
+		cool-down-bpp = <0 750 750 750 750 750 750>;
+		cool-down-epp = <0 800 800 1500 1500 1500 1500>;
+		cool-down-epp-plus = <0 800 800 1500 1500 1500 1700>;
+		cool-down-airvooc = <0 800 800 2000 2000 2000 2000>;
+		cool-down-airsvooc = <0 800 1500 1500 1500 2000 2500 2500 2500 2500 2500 2500 2500>;
+
+		/*
+		 * | bcc_stop_curr |
+		 * The three parameters of each array
+		 * correspond to three temperature intervals: 0-5; 5-12; 12-44
+		 */
+		bcc_stop_curr_0_to_30 = <2000 2000 2000 2000 2000 2000>;
+		bcc_stop_curr_0_to_30_high = <2000 2000 2000 2000 2000 2000>;
+		bcc_stop_curr_30_to_70 = <2000 2000 2000 2000 2000 2000>;
+		bcc_stop_curr_30_to_70_high = <2000 2000 2000 2000 2000 2000>;
+ 		bcc_stop_curr_70_to_90 = <2000 2000 2000 2000 2000 2000>;
+ 		bcc_stop_curr_70_to_90_high = <2000 2000 2000 2000 2000 2000>;
+
+		/*
+		 * | curr_ma | fallback_step | switch_to_bpp
+		 * curr_ma: wls icl in this step
+		 * fallback_step: 0: don't fallback when CEP is OK
+		 *                1/2...: fallback to 1st/2nd step when CEP is OK
+		 * switch_to_bpp: reach the final step, switch to bpp when CEP is not OK
+		 */
+		skewing-epp =		<1500 0 0
+					1200 0 0
+					800 1 0>;
+		skewing-epp-plus =	<1700 0 0
+					1600 0 0
+					1200 2 0
+					800 3 0>;//fallback to 800(2nd step) when CEP is OK at this step
+		skewing-airvooc =	<2000 0 0
+					800 0 0>;
+
+		/* fod parameter*/
+		/*
+		 * oplus,fastchg-match-q: | wls_base(dock) id | q value | f value
+		 * oplus,fod-parm-array-row-len: dock id len(1) + oplus,fastchg-fod-parm-len, only for new projects
+		 *                               old projects: WLS_FOD_PARM_LEN_MAX is 32
+		 *                               new projects: WLS_FOD_PARM_LEN_MAX is 64
+		 * oplus,fastchg-fod-parm-len: fod parm length, DO NOT include wls_base(dock) id
+		 * oplus,fastchg-fod-parm: | wls_base(dock) id | WLS_FOD_PARM_LEN_MAX(32) pieces of fod parms |
+		 *                         default wls_base id is 0xff
+		 * oplus,disable-fod-parm: disable fod parm, DO NOT include wls_base(dock) id
+		 */
+		oplus,fastchg-fod-enable;
+		oplus,fastchg-match-q = /bits/ 8 <0x00 0x41 0x55
+						0x01 0x37 0x55
+						0x02 0x46 0x55
+						0x03 0x54 0x55
+						0x04 0x06 0x5F
+						0x05 0x0A 0x55
+						0x1f 0x46 0x55
+						0x1d 0x0A 0x55
+						0x1e 0x3c 0x55>;
+		oplus,fastchg-match-q-magcvr = /bits/ 8 <0x00 0x2D 0x55
+						0x01 0x2D 0x55
+						0x02 0x30 0x55
+						0x03 0x3E 0x55
+						0x04 0x08 0x5F
+						0x05 0x0A 0x55
+						0x1f 0x46 0x55
+						0x1d 0x05 0x5F
+						0x1e 0x40 0x55>;
+		oplus,fod-parm-array-row-len = <41>;
+		oplus,fastchg-fod-parm-len = <40>;
+		/*oplus,fastchg-fod-parm = /bits/ 8 <0xff  0xff 0x7f 0xff 0x7f 0xa1 0x10 0x9e 0x7f 0xae 0x00 0xa8 0x7f 0xa7 0x40
+							 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff>;*/
+		/*wls_base(dock) id | fod parms*/
+		oplus,fastchg-fod-parm =	/bits/ 8 <0x04  0x64 0x1E 0x38 0x12 0x24 0x0A 0x24 0xF8 0x24 0xF3 0x24 0xF3 0x22 0x05 0x21 0x0C 0x21 0x08 0x1E 0x0A
+								0x1E 0x0A 0x1E 0x0A 0x1E 0x0A 0x1E 0x0A 0x1E 0x0C 0x1E 0x0E 0x1E 0x11 0x1E 0x13 0x1E 0x1B 0x1E 0x1B
+							  0x05  0x80 0x11 0x80 0x17 0x26 0x1B 0x26 0x19 0x26 0x12 0x26 0x12 0x25 0x19 0x23 0x1F 0x22 0x1E 0x22 0x21
+								0x22 0x21 0x22 0x21 0x22 0x21 0x22 0x21 0x22 0x21 0x22 0x21 0x22 0x21 0x22 0x21 0x22 0x21 0x22 0x21
+							  0x1d  0x80 0x11 0x80 0x17 0x26 0x11 0x14 0x05 0x14 0xFB 0x12 0xFB 0x11 0xFE 0x14 0x10 0x18 0x17 0x14 0x0D
+								0x13 0x21 0x13 0x21 0x13 0x21 0x13 0x21 0x13 0x21 0x13 0x21 0x13 0x21 0x13 0x21 0x13 0x21 0x13 0x21
+							  0x1e  0x80 0x11 0x80 0x17 0x80 0x11 0x32 0x0B 0x32 0x0B 0x32 0x0B 0x32 0x0A 0x32 0x0A 0x32 0x0A 0x30 0x0A
+								0x2C 0x0A 0x2B 0x0B 0x2B 0x0D 0x29 0x10 0x28 0x16 0x24 0x1F 0x22 0x24 0x21 0x2D 0x20 0x35 0x1F 0x3C
+							  0x1f  0x60 0x35 0x38 0x30 0x30 0x28 0x2D 0x1E 0x2D 0x28 0x2C 0x28 0x2C 0x28 0x2A 0x1E 0x2A 0x1E 0x29 0x1E
+								0x27 0x20 0x26 0x21 0x26 0x21 0x26 0x20 0x26 0x22 0x23 0x26 0x23 0x27 0x22 0x28 0x21 0x28 0x20 0x1A
+							  0xff  0x60 0x11 0x38 0x12 0x30 0x0A 0x2D 0x0A 0x2D 0x0A 0x2C 0x0A 0x2C 0x0A 0x2A 0x0A 0x2A 0x0A 0x29 0x0A
+								0x27 0x0C 0x26 0x0D 0x25 0x0F 0x25 0x22 0x24 0x23 0x22 0x24 0x20 0x2D 0x1E 0x22 0x1D 0x28 0x1C 0x2C>;
+		oplus,fastchg-fod-parm-magcvr = /bits/ 8 <0x04  0x80 0x1E 0x80 0x23 0x80 0x2B 0x56 0x18 0x50 0x1A 0x4D 0x11 0x4A 0x15 0x49 0x19 0x48 0x1B 0x48 0x11
+								0x44 0x0F 0x40 0x0F 0x3E 0x0B 0x3C 0x0C 0x38 0x0C 0x35 0x11 0x32 0x10 0x32 0x0F 0x31 0x0D 0x2E 0x0B
+							  0x05  0x80 0x2A 0x80 0x21 0x80 0x1B 0x3C 0x1E 0x3C 0x20 0x3C 0x21 0x3C 0x20 0x3C 0x1E 0x3C 0x1E 0x3C 0x1E
+								0x3C 0x18 0x3A 0x27 0x3A 0x26 0x36 0x1F 0x35 0x20 0x35 0x14 0x33 0x17 0x31 0x1E 0x30 0x24 0x30 0x26
+							  0x1d  0x80 0x2A 0x80 0x21 0x80 0x1B 0x3C 0x1E 0x3C 0x16 0x3C 0x10 0x3C 0x0F 0x3C 0x0F 0x3C 0x14 0x3C 0x1E
+								0x3C 0x18 0x3A 0x19 0x3A 0x18 0x36 0x18 0x35 0x1B 0x3D 0x17 0x33 0x17 0x2E 0x1B 0x2A 0x1F 0x28 0x22
+							  0x1e  0x80 0x20 0x80 0x17 0x80 0x11 0x32 0x10 0x32 0x10 0x32 0x0D 0x32 0x0D 0x32 0x0F 0x2E 0x12 0x2E 0x13
+								0x2E 0x13 0x2C 0x11 0x2C 0x16 0x2C 0x16 0x2B 0x16 0x2B 0x18 0x2B 0x19 0x2A 0x1E 0x2A 0x24 0x28 0x2D
+							  0x1f  0x60 0x2F 0x38 0x3A 0x30 0x42 0x2D 0x42 0x2D 0x3C 0x2C 0x3C 0x2C 0x3C 0x2A 0x3C 0x2A 0x3C 0x29 0x3C
+								0x27 0x34 0x26 0x35 0x26 0x35 0x26 0x34 0x26 0x36 0x23 0x3A 0x23 0x3B 0x22 0x3C 0x21 0x3C 0x20 0x2E
+							  0xff  0x64 0x1E 0x5A 0x16 0x5A 0x0F 0x41 0x0C 0x3C 0x0D 0x32 0x0C 0x32 0x0C 0x32 0x0C 0x2E 0x0C 0x2E 0x0C
+								0x2E 0x0B 0x2D 0x0B 0x2D 0x0B 0x2C 0x10 0x2C 0x11 0x2B 0x0F 0x2B 0x0D 0x2A 0x0F 0x2A 0x0A 0x2A 0x0E>;
+		oplus,bpp-fod-parm = 		/bits/ 8 <0xff  0x48 0xC8 0x48 0xCD 0x48 0xC8 0x48 0xD0 0x48 0xD7 0x48 0xE9 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+								0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff>;
+		oplus,bpp-fod-parm-magcvr =	/bits/ 8 <0xff  0x48 0xBE 0x48 0xB2 0x48 0xB9 0x48 0xC1 0x48 0xBE 0x48 0xD4 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+								0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff>;
+		oplus,epp-fod-parm =		/bits/ 8 <0xff  0x4D 0x0A 0x4B 0x41 0x4B 0x32 0x4B 0x37 0x4B 0x3C 0x4B 0x37 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+								0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff>;
+		oplus,epp-fod-parm-magcvr =	/bits/ 8 <0xff  0x4D 0x0A 0x4D 0x69 0x4B 0x46 0x4B 0x4B 0x4B 0x50 0x4B 0x41 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+								0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff>;
+		/*only fod parms*/
+		oplus,disable-fod-parm =	/bits/ 8 <0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff
+							  0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff 0xff>;
+
+		oplus,bpp-vol-mv = <5500>;
+		oplus,epp-vol-mv = <6000>;
+		oplus,epp_plus-vol-mv = <6000>;
+		oplus,vooc-vol-mv = <6400>;
+		oplus,svooc-vol-mv = <10000>;
+		oplus,fastchg-init-vout-mv = <6400>;
+		oplus,full-bridge-vout-mv = <9200>;
+		oplus,cp-open-offset-mv = <200>;
+		oplus,cp-open-offset-min-mv = <100>;
+
+		oplus,fastchg-max-soc = <94>;
+		oplus,fastchg-max-temp = <440>;
+		oplus,strategy_soc = <20 35 55 75 85 95>;
+		oplus,camera_icl_limit = <100>;
+		/*
+		 * | temp_min | temp_max | icl_curr | fcc_curr | need_wait |
+		 */
+		oplus,wls_epp_strategy =	<0 350 1500 2000 1
+						 335 360 1200 1500 1
+						 350 400 800 1000 1
+						 390 530 400 1000 1>;
+		oplus,wls_epp_plus_strategy =	<0 330 1700 2200 1
+						 310 350 1500 2000 1
+						 335 360 1200 1600 1
+						 350 400 800 1000 1
+						 390 530 400 1000 1>;
+		oplus,wls_bpp_strategy =	<0 460 750 1000 1
+						 440 530 400 1000 1>;
+
+		/*
+		 * | temp_min | temp_max | target_curr_ma | vol_max_mv | need wait |
+		 * temp_min: Switch to the previous level when the temperature is lower
+		 *           than this value.
+		 * temp_max: Switch to the next level when the temperature is greater
+		 *           than this value
+		 * target_curr_ma: wls icl when vbat < vol_max_mv
+		 * vol_max_mv: the last value is always 5000mV(must be greater than the max-vbat)
+		 * need wait: not use here
+		 */
+		non_ffc_strategy {
+			wls_bpp_strategy {
+				strategy_low_battery {
+					wls_temp_little_cold = <(-100) 0 222 2750 0
+								(-100) 0 575 3980 0
+								(-100) 0 303 5000 0>;
+					wls_temp_cool =	<0 50 222 2750 0
+							 0 50 750 4080 0
+							 0 50 575 5000 0>;
+					wls_temp_little_cool = <50 120 444 2750 0
+								50 120 750 4230 0
+								50 120 750 5000 0>;
+					wls_temp_pre_normal = <120 160 444 2750 0
+								120 160 750 5000 0>;
+					wls_temp_normal = <160 350 444 2750 0
+							   160 350 750 5000 0>;
+					wls_temp_normal_high = <350 450 444 2750 0
+								350 450 750 5000 0>;
+					wls_temp_warm = <450 530 444 2750 0
+							 450 530 750 5000 0>;
+				};
+				strategy_high_battery {
+					wls_temp_little_cold = <(-100) 0 222 2750 0
+								(-100) 0 575 3980 0
+								(-100) 0 303 5000 0>;
+					wls_temp_cool =	<0 50 222 2750 0
+							 0 50 750 4080 0
+							 0 50 575 5000 0>;
+					wls_temp_little_cool = <50 120 444 2750 0
+								50 120 750 4230 0
+								50 120 750 5000 0>;
+					wls_temp_pre_normal = <120 160 444 2750 0
+								120 160 750 5000 0>;
+					wls_temp_normal = <160 350 444 2750 0
+						           160 350 750 5000 0>;
+					wls_temp_normal_high = <350 450 444 2750 0
+								350 450 750 5000 0>;
+					wls_temp_warm = <450 530 444 2750 0
+							 450 530 750 5000 0>;
+				};
+			};
+
+			wls_epp_strategy {
+				strategy_low_battery {
+					wls_temp_little_cold = <(-100) 0 203 2750 0
+								(-100) 0 527 3980 0
+								(-100) 0 277 5000 0>;
+					wls_temp_cool =        <0 50 203 2750 0
+								0 50 1055 4080 0
+								0 50 527 5000 0>;
+					wls_temp_little_cool = <50 120 407 2750 0
+								50 120 1500 4230 0
+								50 120 791 5000 0>;
+					wls_temp_pre_normal =  <120 160 407 2750 0
+								120 160 1500 4330 0
+					                        120 160 1055 4435 0
+					                        120 160 800 5000 0>;
+					wls_temp_normal =      <160 350 407 2750 0
+								160 350 1500 4230 0
+								160 350 1500 4415 0
+					                        160 350 1100 4435 0
+					                        160 350 800 5000 0>;
+					wls_temp_normal_high = <350 450 407 2750 0
+								350 450 1500 4400 0
+					                        350 450 1100 4420 0
+					                        350 450 800 5000 0>;
+					wls_temp_warm =        <450 530 407 2750 0
+								450 530 800 5000 0>;
+				};
+				strategy_high_battery {
+					wls_temp_little_cold = <(-100) 0 203 2750 0
+								(-100) 0 527 3980 0
+								(-100) 0 277 5000 0>;
+					wls_temp_cool =        <0 50 203 2750 0
+								0 50 1055 4080 0
+								0 50 527 5000 0>;
+					wls_temp_little_cool = <50 120 407 2750 0
+								50 120 1500 4230 0
+								50 120 791 5000 0>;
+					wls_temp_pre_normal =  <120 160 407 2750 0
+								120 160 1500 4330 0
+					                        120 160 1055 4435 0
+					                        120 160 800 5000 0>;
+					wls_temp_normal =      <160 350 407 2750 0
+								160 350 1500 4230 0
+								160 350 1500 4415 0
+					                        160 350 1100 4435 0
+					                        160 350 800 5000 0>;
+					wls_temp_normal_high = <350 450 407 2750 0
+								350 450 1500 4400 0
+					                        350 450 1100 4420 0
+					                        350 450 800 5000 0>;
+					wls_temp_warm =        <450 530 407 2750 0
+								450 530 800 5000 0>;
+				};
+			};
+
+			wls_epp_plus_strategy {
+				strategy_low_battery {
+					wls_temp_little_cold = <(-100) 0 203 2750 0
+								(-100) 0 527 3980 0
+								(-100) 0 277 5000 0>;
+					wls_temp_cool =        <0 50 203 2750 0
+								0 50 1055 4080 0
+								0 50 527 5000 0>;
+					wls_temp_little_cool = <50 120 407 2750 0
+								50 120 1700 4080 0
+					                        50 120 1700 4230 0
+					                        50 120 791 5000 0>;
+					wls_temp_pre_normal =  <120 160 407 2750 0
+								120 160 1700 4330 0
+					                        120 160 1055 4435 0
+					                        120 160 800 5000 0>;
+					wls_temp_normal =      <160 350 407 2750 0
+								160 350 1700 4230 0
+								160 350 1500 4415 0
+					                        160 350 1100 4435 0
+					                        160 350 800 5000 0>;
+					wls_temp_normal_high = <350 450 407 2750 0
+								350 450 1700 4395 0
+								350 450 1500 4400 0
+					                        350 450 1100 4420 0
+					                        350 450 800 5000 0>;
+					wls_temp_warm =        <450 530 407 2750 0
+								450 530 800 5000 0>;
+				};
+				strategy_high_battery {
+					wls_temp_little_cold = <(-100) 0 203 2750 0
+								(-100) 0 527 3980 0
+								(-100) 0 277 5000 0>;
+					wls_temp_cool =        <0 50 203 2750 0
+								0 50 1055 4080 0
+								0 50 527 5000 0>;
+					wls_temp_little_cool = <50 120 407 2750 0
+								50 120 1700 4080 0
+					                        50 120 1700 4230 0
+					                        50 120 791 5000 0>;
+					wls_temp_pre_normal =  <120 160 407 2750 0
+								120 160 1700 4330 0
+					                        120 160 1055 4435 0
+					                        120 160 800 5000 0>;
+					wls_temp_normal =      <160 350 407 2750 0
+								160 350 1700 4230 0
+								160 350 1500 4415 0
+					                        160 350 1100 4435 0
+					                        160 350 800 5000 0>;
+					wls_temp_normal_high = <350 450 407 2750 0
+								350 450 1700 4395 0
+								350 450 1500 4400 0
+					                        350 450 1100 4420 0
+					                        350 450 800 5000 0>;
+					wls_temp_warm =        <450 530 407 2750 0
+								450 530 800 5000 0>;
+				};
+			};
+
+			wls_airvooc_strategy {
+				strategy_low_battery {
+					wls_temp_little_cold = <(-100) 0 191 2750 0
+								(-100) 0 494 3980 0
+								(-100) 0 260 5000 0>;
+					wls_temp_cool =        <0 50 191 2750 0
+								0 50 989 4080 0
+								0 50 494 5000 0>;
+					wls_temp_little_cool = <50 120 382 2750 0
+								50 120 1800 4080 0
+					                        50 120 1634 4230 0
+					                        50 120 742 5000 0>;
+					wls_temp_pre_normal =  <120 160 382 2750 0
+								120 160 1800 4080 0
+					                        120 160 1732 4330 0
+								120 160 989 4435 0
+					                        120 160 750 5000 0>;
+					wls_temp_normal =      <160 350 382 2750 0
+								160 350 1800 4230 0
+								160 350 1484 4415 0
+					                        160 350 750 5000 0>;
+					wls_temp_normal_high = <350 450 382 2750 0
+								350 450 1800 4390 0
+					                        350 450 750 5000 0>;
+					wls_temp_warm =        <450 530 382 2750 0
+								450 530 750 5000 0>;
+				};
+				strategy_high_battery {
+					wls_temp_little_cold = <(-100) 0 191 2750 0
+								(-100) 0 494 3980 0
+								(-100) 0 260 5000 0>;
+					wls_temp_cool =        <0 50 191 2750 0
+								0 50 989 4080 0
+								0 50 494 5000 0>;
+					wls_temp_little_cool = <50 120 382 2750 0
+								50 120 1800 4080 0
+					                        50 120 1634 4230 0
+					                        50 120 742 5000 0>;
+					wls_temp_pre_normal =  <120 160 382 2750 0
+								120 160 1800 4080 0
+					                        120 160 1732 4330 0
+								120 160 989 4435 0
+					                        120 160 750 5000 0>;
+					wls_temp_normal =      <160 350 382 2750 0
+								160 350 1800 4230 0
+								160 350 1484 4415 0
+					                        160 350 750 5000 0>;
+					wls_temp_normal_high = <350 450 382 2750 0
+								350 450 1800 4390 0
+					                        350 450 750 5000 0>;
+					wls_temp_warm =        <450 530 382 2750 0
+								450 530 750 5000 0>;
+				};
+			};
+
+			wls_airsvooc_strategy {
+				strategy_low_battery {
+					wls_temp_little_cold = <(-100) 0 191 2750 0
+								(-100) 0 494 3980 0
+								(-100) 0 260 5000 0>;
+					wls_temp_cool =        <0 50 191 2750 0
+								0 50 989 4080 0
+								0 50 494 5000 0>;
+					wls_temp_little_cool = <50 120 382 2750 0
+								50 120 1800 4080 0
+					                        50 120 1634 4230 0
+					                        50 120 742 5000 0>;
+					wls_temp_pre_normal =  <120 160 382 2750 0
+								120 160 1800 4080 0
+					                        120 160 1732 4330 0
+								120 160 989 4435 0
+					                        120 160 750 5000 0>;
+					wls_temp_normal = 	<160 350 382 2750 0
+								160 350 1800 4230 0
+								160 350 1484 4415 0
+					                        160 350 750 5000 0>;
+					wls_temp_normal_high = <350 450 382 2750 0
+								350 450 1222 4420 0
+					                        350 450 750 5000 0>;
+					wls_temp_warm =        <450 530 382 2750 0
+								450 530 750 5000 0>;
+				};
+				strategy_high_battery {
+					wls_temp_little_cold = <(-100) 0 191 2750 0
+								(-100) 0 494 3980 0
+								(-100) 0 260 5000 0>;
+					wls_temp_cool =        <0 50 191 2750 0
+	    							0 50 989 4080 0
+								0 50 494 5000 0>;
+					wls_temp_little_cool = <50 120 382 2750 0
+								50 120 1800 4080 0
+					                        50 120 1634 4230 0
+					                        50 120 742 5000 0>;
+					wls_temp_pre_normal =  <120 160 382 2750 0
+								120 160 1800 4080 0
+					                        120 160 1732 4330 0
+								120 160 989 4435 0
+					                        120 160 750 5000 0>;
+					wls_temp_normal =      <160 350 382 2750 0
+								160 350 1800 4230 0
+								160 350 1484 4415 0
+					                        160 350 750 5000 0>;
+					wls_temp_normal_high = <350 450 382 2750 0
+								350 450 1222 4420 0
+					                        350 450 750 5000 0>;
+					wls_temp_warm =        <450 530 382 2750 0
+								450 530 750 5000 0>;
+				};
+			};
+		};
+
+		/*
+		 * | temp_min | temp_max | target_curr_ma | vol_max_mv |need wait | soc_max |
+		 *
+		 * temp_min: Switch to the previous level when the temperature is lower
+		 *           than this value. If it is 0, do not switch.
+		 * temp_max: Switch to the next level when the temperature is greater
+		 *           than this value
+		 * target_curr_ma: Target current in this temperature range.
+		 * vol_max_mv: Maximum battery voltage.
+		 * need wait: 1:Need wait for a while after switching to the next level.
+		 *            0:No need to wait after switching to the next level.
+		 */
+		wireless_fastchg_strategy {
+			/* 0~20 */
+			strategy_soc_0_to_30 {
+				strategy_temp_0_to_50 =		<0 420 600 4080 0>;                   //0~5
+				strategy_temp_50_to_120 =	<50 420 1500 4080 1
+								 50 440 1000 4130 0>;                   //5~12
+				strategy_temp_120_to_160 = 	<120 290 2450 4080 1
+								 310 375 2000 4080 1
+								 365 400 1500 4230 1
+								 390 410 1050 4420 1
+								 400 440 1000 4430 0>;                  //12~16
+				strategy_temp_160_to_400 =      <120 290 3100 4080 1
+								 160 315 3000 4080 1
+								 305 360 2500 4080 1
+								 310 375 2450 4230 1
+								 365 400 2000 4230 1
+								 390 410 1500 4500 1
+								 400 440 1000 4510 0>;                  //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 280 5000 4090 30
+								 280 300 3500 4510 1
+								 300 320 3400 4540 1
+								 320 340 3000 4540 1
+								 340 350 2500 4540 1
+								 345 380 2000 4540 1
+								 375 400 1500 4540 1
+								 395 440 1000 4550 0>;                    //21~35
+				strategy_temp_400_to_440 =      <120 280 5000 4090 30
+								 280 300 3500 4510 1
+								 300 320 3400 4538 1
+								 320 340 3000 4538 1
+								 340 350 2500 4538 1
+								 345 380 2000 4538 1
+								 375 400 1500 4538 1
+								 395 420 1250 4538 1
+								 415 440 1000 4538 0>;                    //35~44
+			};
+
+			/* 21~35 */
+			strategy_soc_0_to_30_high {
+				strategy_temp_0_to_50 =		<0 420 600 4080 0>;                   //0~5
+				strategy_temp_50_to_120 =	<50 420 1500 4080 1
+								 50 440 1000 4130 0>;                   //5~12
+				strategy_temp_120_to_160 = 	<120 290 2450 4080 1
+								 310 375 2000 4080 1
+								 365 400 1500 4230 1
+								 390 410 1050 4420 1
+								 400 440 1000 4430 0>;                  //12~16
+				strategy_temp_160_to_400 =      <120 290 3100 4080 1
+								 160 315 3000 4080 1
+								 305 360 2500 4080 1
+								 310 375 2450 4230 1
+								 365 400 2000 4230 1
+								 390 410 1500 4500 1
+								 400 440 1000 4510 0>;                  //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 300 3500 4510 1
+								 300 320 3400 4540 1
+								 320 340 3000 4540 1
+								 340 350 2500 4540 1
+								 345 380 2000 4540 1
+								 375 400 1500 4540 1
+								 395 440 1000 4550 0>;                    //21~35
+				strategy_temp_400_to_440 =      <120 300 3500 4510 1
+								 300 320 3400 4538 1
+								 320 340 3000 4538 1
+								 340 350 2500 4538 1
+								 345 380 2000 4538 1
+								 375 400 1500 4538 1
+								 395 420 1250 4538 1
+								 415 440 1000 4538 0>;                     //35~44
+			};
+
+			/* 36~55 */
+			strategy_soc_30_to_70 {
+				strategy_temp_0_to_50 =		<0 420 600 4080 0>;                   //0~5
+				strategy_temp_50_to_120 =	<50 420 1500 4080 1
+								 50 440 1000 4130 0>;                   //5~12
+				strategy_temp_120_to_160 = 	<120 290 2450 4080 1
+								 310 375 2000 4080 1
+								 365 400 1500 4230 1
+								 390 410 1050 4420 1
+								 400 440 1000 4430 0>;                  //12~16
+				strategy_temp_160_to_400 =      <120 290 3100 4080 1
+								 160 315 3000 4080 1
+								 305 360 2500 4080 1
+								 310 375 2450 4230 1
+								 365 400 2000 4230 1
+								 390 410 1500 4500 1
+								 400 440 1000 4510 0>;                  //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 300 3500 4510 1
+								 300 320 3400 4540 1
+								 320 340 3000 4540 1
+								 340 350 2500 4540 1
+								 345 380 2000 4540 1
+								 375 400 1500 4540 1
+								 395 440 1000 4550 0>;                    //21~35
+				strategy_temp_400_to_440 =      <120 300 3500 4510 1
+								 300 320 3400 4538 1
+								 320 340 3000 4538 1
+								 340 350 2500 4538 1
+								 345 380 2000 4538 1
+								 375 400 1500 4538 1
+								 395 420 1250 4538 1
+								 415 440 1000 4538 0>;                   //35~44
+			};
+
+			/* 56~75 */
+			strategy_soc_30_to_70_high {
+				strategy_temp_0_to_50 =		<0 420 600 4080 0>;                   //0~5
+				strategy_temp_50_to_120 =	<50 420 1500 4080 1
+								 50 440 1000 4130 0>;                   //5~12
+				strategy_temp_120_to_160 = 	<120 375 2000 4080 1
+								 365 400 1500 4230 1
+								 390 410 1050 4420 1
+								 400 440 1000 4430 0>;                  //12~16
+				strategy_temp_160_to_400 =      <120 360 2500 4080 1
+								 310 375 2450 4230 1
+								 365 400 2000 4230 1
+								 390 410 1500 4500 1
+								 400 440 1000 4510 0>;                  //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 300 3500 4510 1
+								 300 320 3400 4540 1
+								 320 340 3000 4540 1
+								 340 350 2500 4540 1
+								 345 380 2000 4540 1
+								 375 400 1500 4540 1
+								 395 440 1000 4550 0>;                    //21~35
+				strategy_temp_400_to_440 =      <120 300 3500 4510 1
+								 300 320 3400 4538 1
+								 320 340 3000 4538 1
+								 340 350 2500 4538 1
+								 345 380 2000 4538 1
+								 375 400 1500 4538 1
+								 395 420 1250 4538 1
+								 415 440 1000 4538 0>;                    //35~44
+			};
+
+			/* 76~85 */
+			strategy_soc_70_to_90 {
+				strategy_temp_0_to_50 =		<0 420 600 4080 0>;                   //0~5
+				strategy_temp_50_to_120 =	<50 440 1000 4130 0>;                   //5~12
+				strategy_temp_120_to_160 = 	<120 400 1500 4230 1
+								 390 410 1050 4420 1
+								 400 440 1000 4430 0>;                  //12~16
+				strategy_temp_160_to_400 =      <120 410 1500 4500 1
+								 400 440 1000 4510 0>;                  //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 350 2500 4540 1
+								 345 380 2000 4540 1
+								 375 400 1500 4540 1
+								 415 440 1000 4550 0>;                    //21~35
+				strategy_temp_400_to_440 =      <120 340 3000 4538 1
+								 340 350 2500 4538 1
+								 345 380 2000 4538 1
+								 375 400 1500 4538 1
+								 395 420 1250 4538 1
+								 415 440 1000 4538 0>;                    //35~44
+			};
+
+			/* 85~95 */
+			strategy_soc_70_to_90_high {
+				strategy_temp_0_to_50 =		<0 420 600 4080 0>;               //0~5
+				strategy_temp_50_to_120 =	<50 440 1000 4130 0>;              //5~12
+				strategy_temp_120_to_160 =	<120 440 1000 4430 0>;             //12~16
+				strategy_temp_160_to_400 =	<120 410 1500 4500 1
+								 400 440 1000 4510 0>;           //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 440 1500 4540 1
+				                                 120 440 1000 4550 0>;         //21~35
+				strategy_temp_400_to_440 =      <120 440 1500 4538 1
+								 120 440 1250 4538 1
+								 120 440 1000 4538 0>;         //35~44
+			};
+		};
+        wireless_fastchg_strategy_magcvr {
+		/* 0~20 */
+			strategy_soc_0_to_30 {
+				strategy_temp_0_to_50 =		<0 420 600 4080 0>;                   //0~5
+				strategy_temp_50_to_120 =	<50 420 1500 4080 1
+								 50 440 1000 4130 0>;                   //5~12
+				strategy_temp_120_to_160 = 	<120 290 2450 4080 1
+								 310 375 2000 4080 1
+								 365 380 1500 4230 1
+								 380 410 1050 4420 1
+								 400 440 1000 4430 0>;                  //12~16
+				strategy_temp_160_to_400 =      <120 290 3100 4080 1
+								 290 310 3000 4080 1
+								 305 335 2500 4080 1
+								 335 345 2450 4230 1
+								 345 365 2000 4230 1
+								 365 400 1500 4500 1
+								 400 440 1000 4510 0>;                  //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 280 5000 4090 30
+								 280 300 3500 4510 1
+								 300 320 3400 4540 1
+								 320 335 3000 4540 1
+								 335 345 2500 4540 1
+								 345 365 2000 4540 1
+								 365 380 1500 4540 1
+								 380 440 1000 4550 0>;                    //21~35
+				strategy_temp_400_to_440 =      <120 280 5000 4090 30
+								 280 300 3500 4510 1
+								 300 320 3400 4538 1
+								 320 335 3000 4538 1
+								 335 345 2500 4538 1
+								 345 365 2000 4538 1
+								 365 380 1500 4538 1
+								 380 410 1250 4538 1
+								 410 440 1000 4538 0>;                    //35~44
+			};
+
+			/* 21~35 */
+			strategy_soc_0_to_30_high {
+				strategy_temp_0_to_50 =		<0 420 600 4080 0>;                   //0~5
+				strategy_temp_50_to_120 =	<50 420 1500 4080 1
+								 50 440 1000 4130 0>;                   //5~12
+				strategy_temp_120_to_160 = 	<120 290 2450 4080 1
+								 310 375 2000 4080 1
+								 365 380 1500 4230 1
+								 380 410 1050 4420 1
+								 400 440 1000 4430 0>;                  //12~16
+				strategy_temp_160_to_400 =      <120 290 3100 4080 1
+								 290 310 3000 4080 1
+								 305 335 2500 4080 1
+								 335 345 2450 4230 1
+								 345 365 2000 4230 1
+								 365 400 1500 4500 1
+								 400 440 1000 4510 0>;                  //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 300 3500 4510 1
+								 300 320 3400 4540 1
+								 320 335 3000 4540 1
+								 335 345 2500 4540 1
+								 345 365 2000 4540 1
+								 365 380 1500 4540 1
+								 395 440 1000 4550 0>;                    //21~35
+				strategy_temp_400_to_440 =      <120 300 3500 4510 1
+								 300 320 3400 4538 1
+								 320 335 3000 4538 1
+								 335 345 2500 4538 1
+								 345 365 2000 4538 1
+								 365 380 1500 4538 1
+								 380 410 1250 4538 1
+								 410 440 1000 4538 0>;                    //35~44
+			};
+
+			/* 36~55 */
+			strategy_soc_30_to_70 {
+				strategy_temp_0_to_50 =		<0 420 600 4080 0>;                   //0~5
+				strategy_temp_50_to_120 =	<50 420 1500 4080 1
+								 50 440 1000 4130 0>;                   //5~12
+				strategy_temp_120_to_160 = 	<120 290 2450 4080 1
+								 310 375 2000 4080 1
+								 365 400 1500 4230 1
+								 390 410 1050 4420 1
+								 400 440 1000 4430 0>;                  //12~16
+				strategy_temp_160_to_400 =      <120 290 3100 4080 1
+								 290 310 3000 4080 1
+								 305 335 2500 4080 1
+								 335 345 2450 4230 1
+								 345 365 2000 4230 1
+								 365 400 1500 4500 1
+								 400 440 1000 4510 0>;                  //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 300 3500 4510 1
+								 300 320 3400 4540 1
+								 320 335 3000 4540 1
+								 335 345 2500 4540 1
+								 345 365 2000 4540 1
+								 365 380 1500 4540 1
+								 395 440 1000 4550 0>;                    //21~35
+				strategy_temp_400_to_440 =      <120 300 3500 4510 1
+								 300 320 3400 4538 1
+								 320 335 3000 4538 1
+								 335 345 2500 4538 1
+								 345 365 2000 4538 1
+								 365 380 1500 4538 1
+								 380 410 1250 4538 1
+								 410 440 1000 4538 0>;                    //35~44
+			};
+
+			/* 56~75 */
+			strategy_soc_30_to_70_high {
+				strategy_temp_0_to_50 =		<0 420 600 4080 0>;                   //0~5
+				strategy_temp_50_to_120 =	<50 420 1500 4080 1
+								 50 440 1000 4130 0>;                   //5~12
+				strategy_temp_120_to_160 = 	<120 375 2000 4080 1
+								 365 400 1500 4230 1
+								 390 410 1050 4420 1
+								 400 440 1000 4430 0>;                  //12~16
+				strategy_temp_160_to_400 =      <120 335 2500 4080 1
+								 335 345 2450 4230 1
+								 345 365 2000 4230 1
+								 365 400 1500 4500 1
+								 400 440 1000 4510 0>;                  //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 300 3500 4510 1
+								 300 320 3400 4540 1
+								 320 335 3000 4540 1
+								 335 345 2500 4540 1
+								 345 365 2000 4540 1
+								 365 380 1500 4540 1
+								 395 440 1000 4550 0>;                    //21~35
+				strategy_temp_400_to_440 =      <120 300 3500 4510 1
+								 300 320 3400 4538 1
+								 320 335 3000 4538 1
+								 335 345 2500 4538 1
+								 345 365 2000 4538 1
+								 365 380 1500 4538 1
+								 380 410 1250 4538 1
+								 410 440 1000 4538 0>;                    //35~44
+			};
+
+			/* 76~85 */
+			strategy_soc_70_to_90 {
+				strategy_temp_0_to_50 =		<0 420 600 4080 0>;                   //0~5
+				strategy_temp_50_to_120 =	<50 440 1000 4130 0>;                   //5~12
+				strategy_temp_120_to_160 = 	<120 400 1500 4230 1
+								 390 410 1050 4420 1
+								 400 440 1000 4430 0>;                  //12~16
+				strategy_temp_160_to_400 =      <120 410 1500 4500 1
+								 400 440 1000 4510 0>;                  //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 345 2500 4540 1
+								 345 365 2000 4540 1
+								 365 380 1500 4540 1
+								 395 440 1000 4550 0>;                    //21~35
+				strategy_temp_400_to_440 =      <120 335 3000 4538 1
+								 335 345 2500 4538 1
+								 345 365 2000 4538 1
+								 365 380 1500 4538 1
+								 380 410 1250 4538 1
+								 410 440 1000 4538 0>;                    //35~44
+			};
+
+			/* 85~95 */
+			strategy_soc_70_to_90_high {
+				strategy_temp_0_to_50 =        <0 420 600 4080 0>;               //0~5
+				strategy_temp_50_to_120 =	<50 440 1000 4130 0>;              //5~12
+				strategy_temp_120_to_160 = 	<120 440 1000 4430 0>;             //12~16
+				strategy_temp_160_to_400 =	<120 410 1500 4500 1
+								 400 440 1000 4510 0>;           //16~21
+				/* 21 ~ little warm */
+				strategy_temp_160_to_400_high = <120 440 1500 4540 1
+				                                 120 440 1000 4550 0>;         //21~35
+				strategy_temp_400_to_440 =      <120 440 1500 4538 1
+								 120 440 1250 4538 1
+				                                 120 440 1000 4538 0>;         //35~44
+			};
+		};
+
+		/*
+		 * | max_batt_volt | max_current | min_current | end
+		 *
+		 * max_batt_volt: Maximum battery voltage.
+		 * max_current: The maximum current in this interval.
+		 * min_current: The result obtained by subtracting 1A from the
+		 *				minimum current in this interval. Minimum not less than 1A.
+		 * exit: Whether the curve ends or not.
+		 */
+		wireless_bcc_table {
+			bcc_soc_0_to_30 {
+				bcc_temp_0_to_50 =	<4080 1200 1200 1>;
+				bcc_temp_50_to_120 =	<4080 3000 2000 0
+							 4130 2000 2000 1>;
+				bcc_temp_120_to_160 =	<4080 4900 3000 0
+							 4080 4000 3000 0
+							 4230 3000 2000 0
+							 4420 2100 2000 0
+							 4430 2000 2000 1>;
+				bcc_temp_160_to_400 =	<4080 6200 5000 0
+							 4080 6000 5000 0
+							 4080 5000 4000 0
+							 4230 4900 3000 0
+							 4230 4000 3000 0
+							 4500 3000 2000 0
+							 4510 2000 2000 1>;
+				bcc_temp_160_to_400_high =	<4090 10000 9000 0
+							 4510 7000 6000 0
+							 4540 6800 5000 0
+							 4540 6000 5000 0
+							 4540 5000 4000 0
+							 4540 4000 3000 0
+							 4540 3000 2000 0
+							 4550 2000 2000 1>;
+				bcc_temp_400_to_440 =	<4090 10000 9000 0
+							 4510 7000 6000 0
+							 4538 6800 5000 0
+							 4538 6000 5000 0
+							 4538 5000 4000 0
+							 4538 4000 3000 0
+							 4538 3000 2000 0
+							 4538 2500 2000 0
+							 4538 2000 2000 1>;
+			};
+
+			bcc_soc_0_to_30_high {
+				bcc_temp_0_to_50 =	<4080 1200 1200 1>;
+				bcc_temp_50_to_120 =	<4080 3000 2000 0
+							 4130 2000 2000 1>;
+				bcc_temp_120_to_160 =	<4080 4900 3000 0
+							 4080 4000 3000 0
+							 4230 3000 2000 0
+							 4420 2100 2000 0
+							 4430 2000 2000 1>;
+				bcc_temp_160_to_400 =	<4080 6200 5000 0
+							 4080 6000 5000 0
+							 4080 5000 4000 0
+							 4230 4900 3000 0
+							 4230 4000 3000 0
+							 4500 3000 2000 0
+							 4510 2000 2000 1>;
+				bcc_temp_160_to_400_high = <4510 7000 6000 0
+							 4540 6800 5000 0
+							 4540 6000 5000 0
+							 4540 5000 4000 0
+							 4540 4000 3000 0
+							 4540 3000 2000 0
+							 4550 2000 2000 1>;
+				bcc_temp_400_to_440 =	<4510 7000 6000 0
+							 4538 6800 5000 0
+							 4538 6000 5000 0
+							 4538 5000 4000 0
+							 4538 4000 3000 0
+							 4538 3000 2000 0
+							 4538 2500 2000 0
+							 4538 2000 2000 1>;
+			};
+
+			bcc_soc_30_to_70 {
+				bcc_temp_0_to_50 =	<4080 1200 1200 1>;
+				bcc_temp_50_to_120 =	<4080 3000 2000 0
+							 4130 2000 2000 1>;
+				bcc_temp_120_to_160 =	<4080 4900 3000 0
+							 4080 4000 3000 0
+							 4230 3000 2000 0
+							 4420 2100 2000 0
+							 4430 2000 2000 1>;
+				bcc_temp_160_to_400 =	<4080 6200 5000 0
+							 4080 6000 5000 0
+							 4080 5000 4000 0
+							 4230 4900 3000 0
+							 4230 4000 3000 0
+							 4500 3000 2000 0
+							 4510 2000 2000 1>;
+				bcc_temp_160_to_400_high = <4510 7000 6000 0
+							 4540 6800 5000 0
+							 4540 6000 5000 0
+							 4540 5000 4000 0
+							 4540 4000 3000 0
+							 4540 3000 2000 0
+							 4550 2000 2000 1>;
+				bcc_temp_400_to_440 =	<4510 7000 6000 0
+							 4538 6800 5000 0
+							 4538 6000 5000 0
+							 4538 5000 4000 0
+							 4538 4000 3000 0
+							 4538 3000 2000 0
+							 4538 2500 2000 0
+							 4538 2000 2000 1>;
+			};
+
+			bcc_soc_30_to_70_high {
+				bcc_temp_0_to_50 =	<4080 1200 1200 1>;
+				bcc_temp_50_to_120 =	<4080 3000 2000 0
+							 4130 2000 2000 1>;
+				bcc_temp_120_to_160 =	<4080 4000 3000 0
+							 4230 3000 2000 0
+							 4420 2100 2000 0
+							 4430 2000 2000 1>;
+				bcc_temp_160_to_400 =	<4080 5000 4000 0
+							 4230 4900 3000 0
+							 4230 4000 3000 0
+							 4500 3000 2000 0
+							 4510 2000 2000 1>;
+				bcc_temp_160_to_400_high = <4510 7000 6000 0
+							 4540 6800 5000 0
+							 4540 6000 5000 0
+							 4540 5000 4000 0
+							 4540 4000 3000 0
+							 4540 3000 2000 0
+							 4550 2000 2000 1>;
+				bcc_temp_400_to_440 =	<4510 7000 6000 0
+							 4538 6800 5000 0
+							 4538 6000 5000 0
+							 4538 5000 4000 0
+							 4538 4000 3000 0
+							 4538 3000 2000 0
+							 4538 2500 2000 0
+							 4538 2000 2000 1>;
+			};
+
+			bcc_soc_70_to_90 {
+				bcc_temp_0_to_50 =	<4080 1200 1200 1>;
+				bcc_temp_50_to_120 =	<4130 2000 2000 1>;
+				bcc_temp_120_to_160 =	<4230 3000 2000 0
+							 4420 2100 2000 0
+							 4430 2000 2000 1>;
+				bcc_temp_160_to_400 =	<4500 3000 2000 0
+							 4510 2000 2000 1>;
+				bcc_temp_160_to_400_high = <4540 5000 4000 0
+							 4540 4000 3000 0
+							 4540 3000 2000 0
+							 4550 2000 2000 1>;
+				bcc_temp_400_to_440 =	<4538 6000 5000 0
+							 4538 5000 4000 0
+							 4538 4000 3000 0
+							 4538 3000 2000 0
+							 4538 2500 2000 0
+							 4538 2000 2000 1>;
+			};
+
+			bcc_soc_70_to_90_high {
+				bcc_temp_0_to_50 =	<4080 1200 1200 1>;
+				bcc_temp_50_to_120 =	<4130 2000 2000 1>;
+				bcc_temp_120_to_160 =	<4430 2000 2000 1>;
+				bcc_temp_160_to_400 =	<4500 3000 2000 0
+							 4510 2000 2000 1>;
+				bcc_temp_160_to_400_high = <4540 3000 2000 0
+							 4550 2000 2000 1>;
+				bcc_temp_400_to_440 =	<4538 3000 2000 0
+							 4538 2500 2000 0
+							 4538 2000 2000 1>;
+			};
+		};
+	};
+};
+
+&oplus_chg_comm {
+	oplus_spec,wls-vbatdet-mv = <0 4200 4200 4300 4400 4400 4400 4400 4385 4030 0>;
+	/* 2s battery */
+	oplus_spec,wls-ffc-step-max = <2>;
+	oplus_spec,wls-ffc-fv-mv = <4630 4630>;
+	oplus_spec,wls-ffc-fv-cutoff-mv = <4545 4545 4520
+					     4545 4545 4503>;
+	oplus_spec,wls-ffc-icl-ma = <1150 1350 1150
+				     950 1250 750>;
+	oplus_spec,wls-ffc-fcc-ma = <1500 1800 1500
+				     1200 1700 1000>;
+	oplus_spec,wls-ffc-fcc-cutoff-ma = <1300 1600 1300
+					    1100 1500 900>;
+};
+
+&oplus_chg_core {
+	oplus-rx {
+		nu1669_rx_groups: oplus,rx_groups {
+			functions = <
+				OPLUS_IC_FUNC_INIT
+				OPLUS_IC_FUNC_EXIT
+				OPLUS_IC_FUNC_REG_DUMP
+				OPLUS_IC_FUNC_SMT_TEST
+				OPLUS_IC_FUNC_RX_SET_ENABLE
+				OPLUS_IC_FUNC_RX_IS_ENABLE
+				OPLUS_IC_FUNC_RX_IS_CONNECTED
+				OPLUS_IC_FUNC_RX_GET_VOUT
+				OPLUS_IC_FUNC_RX_SET_VOUT
+				OPLUS_IC_FUNC_RX_GET_VRECT
+				OPLUS_IC_FUNC_RX_GET_IOUT
+				OPLUS_IC_FUNC_RX_GET_TRX_VOL
+				OPLUS_IC_FUNC_RX_GET_TRX_CURR
+				OPLUS_IC_FUNC_RX_GET_CEP_COUNT
+				OPLUS_IC_FUNC_RX_GET_CEP_VAL
+				OPLUS_IC_FUNC_RX_GET_WORK_FREQ
+				OPLUS_IC_FUNC_RX_GET_RX_MODE
+				OPLUS_IC_FUNC_RX_SET_RX_MODE
+				OPLUS_IC_FUNC_RX_SET_DCDC_ENABLE
+				OPLUS_IC_FUNC_RX_SET_TRX_ENABLE
+				OPLUS_IC_FUNC_RX_SET_TRX_START
+				OPLUS_IC_FUNC_RX_GET_TRX_STATUS
+				OPLUS_IC_FUNC_RX_GET_TRX_ERR
+				OPLUS_IC_FUNC_RX_GET_HEADROOM
+				OPLUS_IC_FUNC_RX_SET_HEADROOM
+				OPLUS_IC_FUNC_RX_SEND_MATCH_Q
+				OPLUS_IC_FUNC_RX_SET_FOD_PARM
+				OPLUS_IC_FUNC_RX_SEND_MSG
+				OPLUS_IC_FUNC_RX_REG_MSG_CALLBACK
+				OPLUS_IC_FUNC_RX_GET_RX_VERSION
+				OPLUS_IC_FUNC_RX_GET_TRX_VERSION
+				OPLUS_IC_FUNC_RX_UPGRADE_FW_BY_BUF
+				OPLUS_IC_FUNC_RX_UPGRADE_FW_BY_IMG
+				OPLUS_IC_FUNC_RX_CHECK_CONNECT
+				OPLUS_IC_FUNC_RX_GET_EVENT_CODE
+				OPLUS_IC_FUNC_RX_GET_BRIDGE_MODE
+				OPLUS_IC_FUNC_RX_DIS_INSERT
+				OPLUS_IC_FUNC_RX_STANDBY_CONFIG
+				OPLUS_IC_FUNC_RX_SET_COMU
+				OPLUS_IC_FUNC_RX_GET_TX_ID
+				OPLUS_IC_FUNC_RX_SET_SILENT
+				OPLUS_IC_FUNC_RX_GET_AC_OV_FLAG
+			>;
+			virqs = <
+				OPLUS_IC_VIRQ_ERR
+				OPLUS_IC_VIRQ_PRESENT
+				OPLUS_IC_VIRQ_ONLINE
+				OPLUS_IC_VIRQ_OFFLINE
+				OPLUS_IC_VIRQ_EVENT_CHANGED
+			>;
+			};
+		};
+	};
+
+&soc {
+	oplus_virtual_rx: oplus,virtual_rx {
+		compatible = "oplus,virtual_rx";
+		oplus,rx_ic = <&oplus_rx_nu1669>;
+		oplus,rx_ic_index = <0>;
+		oplus,rx_ic_func_group = <&nu1669_rx_groups>;
+		oplus,ic_type = <OPLUS_CHG_IC_VIRTUAL_RX>;
+		oplus,ic_index = <0>;
+	};
+
+	oplus_wls_virtual_cp: oplus,wls_virtual_cp {
+		compatible = "oplus,virtual_cp";
+
+		oplus,ic_type = <OPLUS_CHG_IC_VIRTUAL_CP>;
+		oplus,ic_index = <1>;
+
+		oplus,cp_ic = <&oplus_sc8547_cp &oplus_sc8547_slave_cp>;
+		oplus,input_curr_max_ma = <3000 3000>;
+
+		oplus,cp_ic_connect = <OPLUS_CHG_IC_CONNECT_PARALLEL>;
+		oplus,main_cp = <0>;
+
+		oplus,cp_strategy = <CP_STRAT_OPEN_ALL>;
+	};
+};
+
+&oplus_mms_wired {
+	oplus,support_wlsotg_non_coexistence;
+};
+
+&pio {
+	rx_event_default: rx_event_default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO33__FUNC_GPIO33>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
+	rx_con_default: rx_con_default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO34__FUNC_GPIO34>;
+			input-enable;
+			bias-pull-down;
+		};
+	};
+
+	rx_en_sleep: rx_en_sleep {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO35__FUNC_GPIO35>;
+			output-high;
+		};
+	};
+	rx_en_active: rx_en_active {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO35__FUNC_GPIO35>;
+			output-low;
+		};
+	};
+
+	insert_dis_active: insert_dis_active {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO36__FUNC_GPIO36>;
+			output-high;
+		};
+	};
+	insert_dis_sleep: insert_dis_sleep {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO36__FUNC_GPIO36>;
+			output-low;
+		};
+	};
+};
+
+&i2c3 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	oplus_nu1669: oplus,nu1669@36 {
+		status = "ok";
+		compatible = "oplus,rx-nu1669";
+		reg = <0x36>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		oplus,nor_ic = <&oplus_virtual_buck>;
+
+		oplus,support_epp_11w;
+
+		oplus,rx_event-gpio = <&pio 33 0x00>;//event irq
+		oplus,rx_con-gpio = <&pio 34 0x00>;//connect irq
+		oplus,rx_en-gpio = <&pio 35 0x00>;//vt-sleep check
+		oplus,insert_dis-gpio = <&pio 36 0x00>;//wls force pd check
+		pinctrl-names = "rx_event_default", "rx_con_default",
+				"rx_en_sleep", "rx_en_active",
+				"insert_dis_active", "insert_dis_sleep";
+		pinctrl-0 = <&rx_event_default>;
+		pinctrl-1 = <&rx_con_default>;
+		pinctrl-2 = <&rx_en_sleep>;
+		pinctrl-3 = <&rx_en_active>;
+		pinctrl-4 = <&insert_dis_active>;
+		pinctrl-5 = <&insert_dis_sleep>;
+
+		oplus_rx_nu1669: oplus,rx_nu1669 {
+			oplus,ic_type = <OPLUS_CHG_IC_RX>;
+			oplus,ic_index = <0>;
+		};
+	};
+};
+//#endif OPLUS_FEATURE_CHG_BASIC /*for wls charging config*/

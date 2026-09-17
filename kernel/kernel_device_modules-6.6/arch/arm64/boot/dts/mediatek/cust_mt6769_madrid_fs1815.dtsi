@@ -1,0 +1,39 @@
+/* Copyright (c) 2018, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&odm {
+	frsm_amp: frsm_amp {
+	compatible = "foursemi,frsm-amp";
+	frsm,amp-ndev = <1>;
+	frsm,class-enable;
+	status = "okay";
+	};
+};
+
+&i2c3 {
+	spk_amp1: fs18xx@35 {
+		compatible = "foursemi,fs1815";
+		reg = <0x35>;
+		spkr-id = <2>;
+		fwm-name = "frsm-spk2.bin";
+		status = "okay";
+	};
+
+	was4783: was4783@42 {
+		 compatible = "oplus,typec-switch-i2c";
+		 reg = <0x42>;
+		 // add for supporting type-c headphone detect bypass
+		 oplus,hp-bypass = <1>;
+		 status = "okay";
+	 };
+};
+

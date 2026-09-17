@@ -1,0 +1,8 @@
+config OPLUS_AUDIO_DAEMON_KERNEL_UNISOC
+	tristate "audio daemon kernel for unisoc"
+	default n
+	help
+	  This adds for unisoc boards
+	  that can be used with other platforms
+	  Select m if you have such device.
+	  If unsure select "N".

@@ -1,0 +1,644 @@
+// SPDX-License-Identifier: GPL-2.0
+/* Copyright (c) 2020 MediaTek Inc. */
+#include <dt-bindings/clock/mt6991-clk.h>
+#include "mediatek/lycheec1_regulator_aw37004dnr.dtsi"
+#include "../../../../../../vendor/oplus/kernel/camera/imgsensor/inc/oplus_kd_imgsensor.h"
+
+&seninf_top {
+		seninf_csi_port_3: seninf-csi-port-3 {
+			compatible = "mediatek,seninf";
+			csi-port = "3";
+			nvmem-cells = <&csi_efuse3>;
+			nvmem-cell-names = "rg_csi";
+
+			port {
+				seninf_csi_port_3_in: endpoint {
+					remote-endpoint = <&sensor1_out>;
+				};
+			};
+		};
+
+		seninf_csi_port_0: seninf-csi-port-0 {
+			compatible = "mediatek,seninf";
+			csi-port = "0";
+			nvmem-cells = <&csi_efuse0>;
+			nvmem-cell-names = "rg_csi";
+
+			port {
+				seninf_csi_port_0_in: endpoint {
+					remote-endpoint = <&sensor0_out>;
+				};
+			};
+		};
+
+		seninf_csi_port_2: seninf-csi-port-2 {
+			compatible = "mediatek,seninf";
+			csi-port = "2";
+			nvmem-cells = <&csi_efuse2>;
+			nvmem-cell-names = "rg_csi";
+
+			port {
+				seninf_csi_port_2_in: endpoint {
+					remote-endpoint = <&sensor2_out>;
+				};
+			};
+		};
+
+		seninf_csi_port_4: seninf-csi-port-4 {
+			compatible = "mediatek,seninf";
+			csi-port = "4";
+			nvmem-cells = <&csi_efuse4>;
+			nvmem-cell-names = "rg_csi";
+
+			port {
+				seninf_csi_port_4_in: endpoint {
+					remote-endpoint = <&sensor4_out>;
+				};
+			};
+		};
+};
+
+/* CAMERA GPIO standardization */
+&pio {
+	camera_pins_cam0_mclk_off: camera-pins-cam0-mclk-off {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO210__FUNC_GPIO210>;
+			drive-strength = <1>;
+		};
+	};
+	camera_pins_cam0_mclk_2ma: camera-pins-cam0-mclk-2ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO210__FUNC_CMMCLK4>;
+			drive-strength = <0>;
+		};
+	};
+	camera_pins_cam0_mclk_4ma: camera-pins-cam0-mclk-4ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO210__FUNC_CMMCLK4>;
+			drive-strength = <1>;
+		};
+	};
+	camera_pins_cam0_mclk_6ma: camera-pins-cam0-mclk-6ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO210__FUNC_CMMCLK4>;
+			drive-strength = <2>;
+		};
+	};
+	camera_pins_cam0_mclk_8ma: camera-pins-cam0-mclk-8ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO210__FUNC_CMMCLK4>;
+			drive-strength = <3>;
+		};
+	};
+	camera_pins_cam0_rst_0: cam0@0 {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO187__FUNC_GPIO187>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera_pins_cam0_rst_1: cam0@1 {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO187__FUNC_GPIO187>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	camera_pins_cam0_af_enable: cam0@2 {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO209__FUNC_GPIO209>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+
+	camera_pins_cam1_mclk_off: camera-pins-cam1-mclk-off {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO79__FUNC_GPIO79>;
+			drive-strength = <1>;
+		};
+	};
+	camera_pins_cam1_mclk_2ma: camera-pins-cam1-mclk-2ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO79__FUNC_CMMCLK0>;
+			drive-strength = <0>;
+		};
+	};
+	camera_pins_cam1_mclk_4ma: camera-pins-cam1-mclk-4ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO79__FUNC_CMMCLK0>;
+			drive-strength = <1>;
+		};
+	};
+	camera_pins_cam1_mclk_6ma: camera-pins-cam1-mclk-6ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO79__FUNC_CMMCLK0>;
+			drive-strength = <2>;
+		};
+	};
+	camera_pins_cam1_mclk_8ma: camera-pins-cam1-mclk-8ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO79__FUNC_CMMCLK0>;
+			drive-strength = <3>;
+		};
+	};
+	camera_pins_cam1_rst_0: cam1@0 {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO186__FUNC_GPIO186>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera_pins_cam1_rst_1: cam1@1 {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO186__FUNC_GPIO186>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+
+	camera_pins_cam2_mclk_off: camera-pins-cam2-mclk-off {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO196__FUNC_GPIO196>;
+			drive-strength = <1>;
+		};
+	};
+	camera_pins_cam2_mclk_2ma: camera-pins-cam2-mclk-2ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO196__FUNC_CMMCLK3>;
+			drive-strength = <0>;
+		};
+	};
+	camera_pins_cam2_mclk_4ma: camera-pins-cam2-mclk-4ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO196__FUNC_CMMCLK3>;
+			drive-strength = <1>;
+		};
+	};
+	camera_pins_cam2_mclk_6ma: camera-pins-cam2-mclk-6ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO196__FUNC_CMMCLK3>;
+			drive-strength = <2>;
+		};
+	};
+	camera_pins_cam2_mclk_8ma: camera-pins-cam2-mclk-8ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO196__FUNC_CMMCLK3>;
+			drive-strength = <3>;
+		};
+	};
+	camera_pins_cam2_rst_0: cam2@0 {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO206__FUNC_GPIO206>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera_pins_cam2_rst_1: cam2@1 {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO206__FUNC_GPIO206>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+
+	camera_pins_cam4_mclk_off: camera-pins-cam4-mclk-off {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO192__FUNC_GPIO192>;
+			drive-strength = <1>;
+		};
+	};
+	camera_pins_cam4_mclk_2ma: camera-pins-cam4-mclk-2ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO192__FUNC_CMMCLK2>;
+			drive-strength = <0>;
+		};
+	};
+	camera_pins_cam4_mclk_4ma: camera-pins-cam4-mclk-4ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO192__FUNC_CMMCLK2>;
+			drive-strength = <1>;
+		};
+	};
+	camera_pins_cam4_mclk_6ma: camera-pins-cam4-mclk-6ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO192__FUNC_CMMCLK2>;
+			drive-strength = <2>;
+		};
+	};
+	camera_pins_cam4_mclk_8ma: camera-pins-cam4-mclk-8ma {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO192__FUNC_CMMCLK2>;
+			drive-strength = <3>;
+		};
+	};
+	camera_pins_cam4_rst_0: cam4@0 {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO197__FUNC_GPIO197>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+	camera_pins_cam4_rst_1: cam4@1 {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO197__FUNC_GPIO197>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+	camera_pins_default: camdefault {
+	};
+};
+/* CAMERA GPIO end */
+
+&mtk_composite_v4l2_2 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	port@0 {
+		reg = <0>;
+		main_af_endpoint: endpoint {
+			remote-endpoint = <&main_af>;
+		};
+	};
+	port@1 {
+		reg = <1>;
+		front_af_endpoint: endpoint {
+			remote-endpoint = <&front_af>;
+		};
+	};
+
+	port@2 {
+		reg = <2>;
+		wide_af_endpoint: endpoint {
+			remote-endpoint = <&wide_af>;
+		};
+	};
+
+	port@3 {
+		reg = <3>;
+		tele_af_endpoint: endpoint {
+			remote-endpoint = <&tele_af>;
+		};
+	};
+
+};
+
+&odm {
+	camera_wide_avdd: camera_wide_avdd {
+		compatible = "regulator-fixed";
+		regulator-name = "camera_wide_avdd";
+		regulator-min-microvolt = <2800000>;
+		regulator-max-microvolt = <2800000>;
+		enable-active-high;
+		gpio = <&pio 180 0x0>;
+	};
+	camera_main_avdd2: camera_main_avdd2 {
+		compatible = "regulator-fixed";
+		regulator-name = "camera_main_avdd2";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		enable-active-high;
+		gpio = <&pio 181 0x0>;
+	};
+};
+
+
+&i2c4 {
+	status = "okay";
+	clock-frequency = <1000000>;
+
+	camera_af_main@0c {
+		compatible = "oplus,ak7316_main_25071";
+		reg = <0x0c>;
+		vin-supply = <&mt6373_vcn33_3>;
+		port {
+			main_af: endpoint {
+				remote-endpoint = <&main_af_endpoint>;
+			};
+		};
+	};
+
+	sensor0: sensor0@10 {
+		compatible = "mediatek,imgsensor";
+		sensor-names = SENSOR_DRVNAME_LYCHEEC1MAIN_MIPI_RAW;
+		sensor-ids = <LYCHEEC1MAIN_SENSOR_ID>;
+		sensor-hal-names = SENSOR_DRVNAME_LYCHEEC1MAIN_MIPI_RAW;
+
+		reg = <0x10>;
+		maximum-pmic-delay = <4000>;
+		#thermal-sensor-cells = <0>;
+
+		pinctrl-names = "mclk_off",
+				"mclk_2mA",
+				"mclk_4mA",
+				"mclk_6mA",
+				"mclk_8mA",
+				"rst_low",
+				"rst_high",
+				"default";
+		pinctrl-0 = <&camera_pins_cam0_mclk_off>;
+		pinctrl-1 = <&camera_pins_cam0_mclk_2ma>;
+		pinctrl-2 = <&camera_pins_cam0_mclk_4ma>;
+		pinctrl-3 = <&camera_pins_cam0_mclk_6ma>;
+		pinctrl-4 = <&camera_pins_cam0_mclk_8ma>;
+		pinctrl-5 = <&camera_pins_cam0_rst_0>;
+		pinctrl-6 = <&camera_pins_cam0_rst_1>;
+		pinctrl-7 = <&camera_pins_cam0_af_enable>;
+
+		avdd-supply = <&aw37004dnr_avdd1>;
+		avdd2-supply = <&camera_main_avdd2>;
+		dvdd-supply = <&aw37004dnr_dvdd1>;
+		dovdd-supply = <&mt6373_vrf18_aif>;
+
+		clocks = <&cksys_clk CLK_CK_UNIVPLL_192M_D32>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D16>,
+			<&cksys_clk CLK_CK_F26M_CK_D2>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D10>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D8>,
+			<&cksys_clk CLK_CK_UNIVPLL_D6_D16>,
+			<&cksys_clk CLK_CK_UNIVPLL_D6_D8>,
+			<&vlp_cksys_clk CLK_VLP_CK_CAMTG4_SEL>;
+		clock-names = "6", "12", "13", "19.2", "24", "26", "52", "mclk";
+
+		status = "okay";
+		port {
+			sensor0_out: endpoint {
+				remote-endpoint = <&seninf_csi_port_0_in>;
+			};
+		};
+	};
+
+	mtk_camera_eeprom:camera-eeprom0@50 {
+		compatible = "mediatek,camera_eeprom";
+		reg = <0x50>;
+		status = "okay";
+	};
+};
+
+&i2c2 {
+	status = "okay";
+	clock-frequency = <1000000>;
+
+	camera_af_front@0c {
+		compatible = "oplus,jd5516w_front_25075";
+		reg = <0x0c>;
+		vin-supply = <&mt6373_vcn33_1>;
+		port {
+			front_af: endpoint {
+				remote-endpoint = <&front_af_endpoint>;
+			};
+		};
+	};
+
+	sensor1: sensor1@10 {
+		compatible = "mediatek,imgsensor";
+		sensor-names = SENSOR_DRVNAME_LYCHEEC1FRONT_MIPI_RAW;
+		sensor-ids = <LYCHEEC1FRONT_SENSOR_ID>;
+		sensor-hal-names = SENSOR_DRVNAME_LYCHEEC1FRONT_MIPI_RAW;
+
+		reg = <0x10>;
+		maximum-pmic-delay = <4000>;
+
+		#reindex-to = <0>;
+		#cust-aov-csi-clk = <312>;
+		#thermal-sensor-cells = <0>;
+
+		pinctrl-names = "mclk_off",
+				"mclk_2mA",
+				"mclk_4mA",
+				"mclk_6mA",
+				"mclk_8mA",
+				"rst_low",
+				"rst_high";
+		pinctrl-0 = <&camera_pins_cam1_mclk_off>;
+		pinctrl-1 = <&camera_pins_cam1_mclk_2ma>;
+		pinctrl-2 = <&camera_pins_cam1_mclk_4ma>;
+		pinctrl-3 = <&camera_pins_cam1_mclk_6ma>;
+		pinctrl-4 = <&camera_pins_cam1_mclk_8ma>;
+		pinctrl-5 = <&camera_pins_cam1_rst_0>;
+		pinctrl-6 = <&camera_pins_cam1_rst_1>;
+
+		avdd-supply = <&aw37004dnr_avdd2>;
+		dvdd-supply = <&aw37004dnr_dvdd2>;
+		dovdd-supply = <&mt6373_vrf18_aif>;
+		afvdd-supply = <&mt6373_vcn33_1>;
+
+		clocks = <&cksys_clk CLK_CK_UNIVPLL_192M_D32>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D16>,
+			<&cksys_clk CLK_CK_F26M_CK_D2>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D10>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D8>,
+			<&cksys_clk CLK_CK_UNIVPLL_D6_D16>,
+			<&cksys_clk CLK_CK_UNIVPLL_D6_D8>,
+			<&vlp_cksys_clk CLK_VLP_CK_CAMTG0_SEL>;
+		clock-names = "6", "12", "13", "19.2", "24", "26", "52", "mclk";
+
+
+		status = "okay";
+		port {
+			sensor1_out: endpoint {
+				remote-endpoint = <&seninf_csi_port_3_in>;
+			};
+		};
+	};
+
+    mtk_camera_eeprom1:camera-eeprom1@54 {
+		compatible = "mediatek,camera_eeprom";
+		reg = <0x54>;
+		status = "okay";
+	};
+};
+
+&i2c7 {
+	status = "okay";
+	clock-frequency = <1000000>;
+
+	camera_af_wide@0c {
+		compatible = "oplus,gt9764v_wide_25075";
+		reg = <0x0c>;
+		vin-supply = <&mt6373_vcn33_1>;
+		port {
+			wide_af: endpoint {
+				remote-endpoint = <&wide_af_endpoint>;
+			};
+		};
+	};
+
+   sensor2: sensor2@4A {
+		compatible = "mediatek,imgsensor";
+		sensor-names = SENSOR_DRVNAME_LYCHEEC1WIDE_MIPI_RAW;
+		sensor-ids = <LYCHEEC1WIDE_SENSOR_ID>;
+		sensor-hal-names = SENSOR_DRVNAME_LYCHEEC1WIDE_MIPI_RAW;
+
+		reg = <0x4A>;
+		maximum-pmic-delay = <4000>;
+		#reindex-to = <0>;
+		#cust-aov-csi-clk = <312>;
+		#thermal-sensor-cells = <0>;
+
+		pinctrl-names = "mclk_off",
+				"mclk_2mA",
+				"mclk_4mA",
+				"mclk_6mA",
+				"mclk_8mA",
+				"rst_low",
+				"rst_high";
+
+		pinctrl-0 = <&camera_pins_cam2_mclk_off>;
+		pinctrl-1 = <&camera_pins_cam2_mclk_2ma>;
+		pinctrl-2 = <&camera_pins_cam2_mclk_4ma>;
+		pinctrl-3 = <&camera_pins_cam2_mclk_6ma>;
+		pinctrl-4 = <&camera_pins_cam2_mclk_8ma>;
+		pinctrl-5 = <&camera_pins_cam2_rst_0>;
+		pinctrl-6 = <&camera_pins_cam2_rst_1>;
+
+		avdd-supply = <&camera_wide_avdd>;
+		dvdd-supply = <&mt6373_vrf13_aif>;
+		dovdd-supply = <&mt6373_vibr>;
+		afvdd-supply = <&mt6373_vcn33_1>;
+
+		clocks = <&cksys_clk CLK_CK_UNIVPLL_192M_D32>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D16>,
+			<&cksys_clk CLK_CK_F26M_CK_D2>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D10>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D8>,
+			<&cksys_clk CLK_CK_UNIVPLL_D6_D16>,
+			<&cksys_clk CLK_CK_UNIVPLL_D6_D8>,
+			<&vlp_cksys_clk CLK_VLP_CK_CAMTG3_SEL>;
+		clock-names = "6", "12", "13", "19.2", "24", "26", "52", "mclk";
+
+
+		status = "okay";
+		port {
+			sensor2_out: endpoint {
+				remote-endpoint = <&seninf_csi_port_2_in>;
+			};
+		};
+	};
+
+	mtk_camera_eeprom2:camera-eeprom2@50 {
+		compatible = "mediatek,camera_eeprom";
+		reg = <0x50>;
+		status = "okay";
+	};
+};
+
+&i2c8 {
+	status = "okay";
+	clock-frequency = <1000000>;
+
+	camera_af_tele@0f {
+		compatible = "oplus,ak7316_tele_25075";
+		reg = <0x0f>;
+		vin-supply = <&mt6373_vcn33_2>;
+		port {
+			tele_af: endpoint {
+				remote-endpoint = <&tele_af_endpoint>;
+			};
+		};
+	};
+
+	sensor4: sensor4@2d {
+		compatible = "mediatek,imgsensor";
+		sensor-names = SENSOR_DRVNAME_LYCHEEC1TELE_MIPI_RAW;
+		sensor-ids = <LYCHEEC1TELE_SENSOR_ID>;
+		sensor-hal-names = SENSOR_DRVNAME_LYCHEEC1TELE_MIPI_RAW;
+
+		reg = <0x2d>;
+		maximum-pmic-delay = <4000>;
+		#thermal-sensor-cells = <0>;
+
+		pinctrl-names = "mclk_off",
+				"mclk_2mA",
+				"mclk_4mA",
+				"mclk_6mA",
+				"mclk_8mA",
+				"rst_low",
+				"rst_high";
+		pinctrl-0 = <&camera_pins_cam4_mclk_off>;
+		pinctrl-1 = <&camera_pins_cam4_mclk_2ma>;
+		pinctrl-2 = <&camera_pins_cam4_mclk_4ma>;
+		pinctrl-3 = <&camera_pins_cam4_mclk_6ma>;
+		pinctrl-4 = <&camera_pins_cam4_mclk_8ma>;
+		pinctrl-5 = <&camera_pins_cam4_rst_0>;
+		pinctrl-6 = <&camera_pins_cam4_rst_1>;
+
+		avdd-supply = <&aw37004dnr_avdd2>;
+		dvdd-supply = <&aw37004dnr_dvdd2>;
+		dovdd-supply = <&mt6373_vrf18_aif>;
+		afvdd-supply = <&mt6373_vcn33_2>;
+
+		clocks = <&cksys_clk CLK_CK_UNIVPLL_192M_D32>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D16>,
+			<&cksys_clk CLK_CK_F26M_CK_D2>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D10>,
+			<&cksys_clk CLK_CK_UNIVPLL_192M_D8>,
+			<&cksys_clk CLK_CK_UNIVPLL_D6_D16>,
+			<&cksys_clk CLK_CK_UNIVPLL_D6_D8>,
+			<&vlp_cksys_clk CLK_VLP_CK_CAMTG2_SEL>;
+		clock-names = "6", "12", "13", "19.2", "24", "26", "52", "mclk";
+
+
+		status = "okay";
+		port {
+			sensor4_out: endpoint {
+				remote-endpoint = <&seninf_csi_port_4_in>;
+			};
+		};
+	};
+
+	mtk_camera_eeprom4:camera-eeprom4@50 {
+		compatible = "mediatek,camera_eeprom";
+		reg = <0x50>;
+		status = "okay";
+	};
+};
+
+// flashlight
+&i2c6 {
+	clock-frequency = <400000>;
+	#address-cells = <1>;
+	#size-cells = <0>;
+	aw36515:aw36515@63 {
+		compatible = "oplus,aw36515_lychee";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		reg = <0x63>;
+		#cooling-cells = <2>;
+		status = "okay";
+		flash@0{
+			reg = <0>;
+			type = <0>;
+			ct = <0>;
+			part = <0>;
+			port {
+				fl_core_0: endpoint {
+					remote-endpoint = <&flashlight_0>;
+				};
+			};
+		};
+	};
+};
+
+&mtk_composite_v4l2_1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	port@0 {
+		reg = <0>;
+		flashlight_0: endpoint {
+			remote-endpoint = <&fl_core_0>;
+		};
+	};
+};
+
+&soc {
+	oplus,camera_monitor@0 {
+        compatible = "oplus,camera_monitor";
+        status = "ok";
+    };
+	/* Add for DFX mtk camera kernel log tracking, /proc/cam_kern_fb */
+	oplus_cam_event: oplus_cam_event {
+		compatible = "oplus,cam-event";
+	};
+};

@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (c) 2023 MediaTek Inc.
+ */
+#include <dt-bindings/iio/mt635x-auxadc.h>
+#include <dt-bindings/spmi/spmi.h>
+
+&spmi {
+	second_pmic@5 {
+		compatible = "mediatek,mt6373";
+		reg = <0x5 SPMI_USID>;
+		interrupts = <5>;
+		#address-cells = <0>;
+		interrupt-controller;
+		#interrupt-cells = <2>;
+
+		mtk-spmi-pmic-debug {
+			compatible = "mediatek,spmi-pmic-debug";
+			cid-addr = <0x73 0x9 0x8>;
+		};
+
+		regulators {
+			mt6373_vfp: vfp {
+				regulator-compatible = "VFP";
+				regulator-name = "mt6373_vfp";
+				regulator-min-microvolt = <1200000>;
+				regulator-max-microvolt = <3500000>;
+				regulator-enable-ramp-delay = <210>;
+				regulator-allowed-modes = <0 2>;
+				regulator-always-on;
+				regulator-boot-on;
+			};
+		};
+	};
+};

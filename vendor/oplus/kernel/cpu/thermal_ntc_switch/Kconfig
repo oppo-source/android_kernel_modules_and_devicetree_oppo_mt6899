@@ -1,0 +1,5 @@
+config HORAE_FLASH_LED_THERMAL
+	  tristate "horae flash led thermal driver"
+	  default n
+	  help
+	    Provide flash_led thermal zone and ntc switch function

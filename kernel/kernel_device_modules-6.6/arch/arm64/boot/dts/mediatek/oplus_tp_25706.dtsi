@@ -1,0 +1,137 @@
+
+#include "mediatek/oplus-25706-tpfw.dtsi"
+&spi2 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	touchscreen@0 {
+		compatible = "oplus,tp_noflash";
+		reg = <0>;
+		chip-name = "NF_ILI79505A";
+		status = "ok";
+		chip-num = <1>;
+		project_id = <25706>;
+		spi-max-frequency = <9600000>;    /*4800000,9600000,15000000,19200000*/
+		reset-gpio = <&pio 34 0x00>;
+		interrupt-parent = <&pio>;
+		interrupts = <1 1 1 0>;
+		irq-gpio = <&pio 1 0x2002>;
+
+		//tp_type = <3>;	/*BOE*/
+		panel_type = <19 7>;  /*TXD 19 TIANMA 7*/
+		touchpanel,irq_need_dev_resume_time = <500>;
+		touchpanel,max-num-support = <10>;
+		touchpanel,tx-rx-num = <18 32>;			/*hd:18  32*/
+		touchpanel,panel-coords = <2880 6280>;
+		touchpanel,display-coords = <720 1570>;
+		touchpanel,touchmajor-limit = <0 54>;
+
+		platform_support_project = <25706 25707 25708 25727 25728 25729>;
+		platform_support_project_dir = <25706 25706 25706 25706 25706 25706>;
+		platform_support_project_commandline = "panel_ae190_p_19_a0035_dsi_video", "panel_ae190_p_7_a0035_dsi_video";		/* hd*/
+		firmware_name = "AE190TD", "AE190TM";
+
+		pinctrl-names = "default", "pin_set_low", "pin_set_high";
+		pinctrl-0 = <&ctp_tp_spi_mode &ctp_ts_int_poweron &ctp_ts_reset_poweron>;
+		pinctrl-1 = <&ctp_ts_cs_poweroff &ctp_ts_int_poweroff &ctp_ts_reset_poweroff>;
+		pinctrl-2 = <&ctp_ts_cs_poweron  &ctp_ts_int_poweron  &ctp_ts_reset_poweron>;
+
+		touchpanel,smooth-level = <255 5 4 3 2 1>;
+		touchpanel,sensitive-level = <255 1 2 3 4 5>;
+		touchpanel,single-optimized-time = <8>;
+		touchpanel,tp_ic_type = <2>;
+
+		incell_screen;
+		irq_need_dev_resume_ok;
+		fw_edge_limit_support;
+		black_gesture_support;
+		charger_pump_support;
+		//headset_pump_support;
+		esd_handle_support;
+		//spurious_fingerprint_support;
+		//lcd_trigger_fp_check;
+		black_gesture_test_support;
+		noflash_support;
+		smart_gesture_support;
+		pressure_report_support;
+		fw_update_app_support;
+		game_switch_support;
+		drlimit_remove_support;
+		lcd_trigger_load_tp_fw_support;
+		suspend_gesture_cfg;
+		fw_update_in_probe_with_headfile;
+		health_monitor_support;
+		//auto_test_force_pass_support;
+		exception_upload_support;
+		report_rate_white_list_support;
+		touchpanel,button-type = <4>;
+		palm_to_sleep_support;
+		diaphragm_touch_support;
+		waterproof_support;
+		incell_aod_gesture_support;
+		glove_mode_v2_support;
+		aiunit_game_info_support;
+		lpwg_fw_support;
+		rainstorm_mode_v2_support;
+		disable_touch_event_support;
+	};
+};
+
+&pio {
+        ctp_tp_spi_mode:ctp_tp_spi_mode{
+                pins_cmd_dat {
+                        pinmux = <PINMUX_GPIO28__FUNC_SPI2_MI>,
+                                <PINMUX_GPIO26__FUNC_SPI2_MO>,
+                                <PINMUX_GPIO27__FUNC_SPI2_CLK>,
+                                <PINMUX_GPIO25__FUNC_SPI2_CSB>;
+                        drive-strength = <4>;
+                };
+        };
+        ctp_ts_cs_poweroff: ctp_ts_cs_poweroff {
+                pins_cmd_dat {
+                        pinmux = <PINMUX_GPIO25__FUNC_SPI2_CSB>;
+                        slew-rate = <1>;
+                        output-low;
+                        bias-disable;
+                };
+        };
+        ctp_ts_cs_poweron: ctp_ts_cs_poweron {
+                pins_cmd_dat {
+                        pinmux = <PINMUX_GPIO25__FUNC_SPI2_CSB>;
+                        drive-strength = <2>;
+                };
+        };
+        ctp_ts_int_poweroff: ctp_ts_int_poweroff {
+                pins_cmd_dat {
+                        pinmux = <PINMUX_GPIO1__FUNC_GPIO1>;
+                        slew-rate = <1>;
+                        output-low;
+                        bias-disable;
+                };
+        };
+        ctp_ts_int_poweron: ctp_ts_int_poweron {
+                pins_cmd_dat {
+                        pinmux = <PINMUX_GPIO1__FUNC_GPIO1>;
+                        slew-rate = <0>;
+                        input-enable;
+                        bias-pull-up = <00>;
+                };
+        };
+        ctp_ts_reset_poweroff: ctp_ts_reset_poweroff {
+                pins_cmd_dat {
+                        pinmux = <PINMUX_GPIO34__FUNC_GPIO34>;
+                        slew-rate = <1>;
+                        output-low;
+                        bias-disable;
+                };
+        };
+
+        ctp_ts_reset_poweron: ctp_ts_reset_poweron {
+                pins_cmd_dat {
+                        pinmux = <PINMUX_GPIO34__FUNC_GPIO34>;
+                        slew-rate = <1>;
+                        output-high;
+                        bias-disable;
+                };
+        };
+};

@@ -1,0 +1,1 @@
+../../../../../vendor/oplus/kernel/cpu/thermal_ntc_switch/horae_flash_led_temp.h

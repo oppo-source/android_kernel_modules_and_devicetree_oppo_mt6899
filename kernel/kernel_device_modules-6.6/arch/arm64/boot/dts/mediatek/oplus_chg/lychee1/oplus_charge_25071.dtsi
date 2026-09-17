@@ -1,0 +1,28 @@
+#include <dt-bindings/iio/mt635x-auxadc.h>
+#include <dt-bindings/pinctrl/mt6991-pinfunc.h>
+#include <dt-bindings/pinctrl/mt65xx.h>
+#include <dt-bindings/iio/adc/mediatek,mt6379_auxadc.h>
+#include <dt-bindings/iio/adc/mediatek,mt6379_adc.h>
+#include "../oplus_chg.h"
+
+#include "oplus-chg-lychee1-wired.dtsi"
+#include "oplus-chg-25071-bat.dtsi"
+#include "oplus-chg-lychee1-dischg.dtsi"
+#include "oplus-chg-25071-wls.dtsi"
+#include "oplus-chg-25071-wls-fw.dtsi"
+
+&soc {
+	oplus_cpa: oplus,cpa {
+		compatible = "oplus,cpa";
+		oplus,protocol_list = <CHG_PROTOCOL_UFCS 80
+				       CHG_PROTOCOL_VOOC 80
+				       CHG_PROTOCOL_PPS 55
+				       CHG_PROTOCOL_PD 18
+				       CHG_PROTOCOL_QC 18>;
+		oplus,default_protocol_list = <CHG_PROTOCOL_UFCS
+					       CHG_PROTOCOL_VOOC
+						   CHG_PROTOCOL_PPS
+					       CHG_PROTOCOL_PD>;
+		oplus,protocol_wait_list = <CHG_PROTOCOL_UFCS 1000>;
+	};
+};

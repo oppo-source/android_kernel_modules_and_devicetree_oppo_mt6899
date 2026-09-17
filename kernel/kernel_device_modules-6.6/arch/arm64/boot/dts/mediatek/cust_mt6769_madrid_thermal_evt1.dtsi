@@ -1,0 +1,128 @@
+// SPDX-License-Identifier: GPL-2.0
+/* Copyright (c) 2023 MediaTek Inc. */
+/* Madrid EVT1 Compatibility Solution: 4GPANTC and CHARGERNTC Multiplexing APNTC Configuration */
+
+&pio {
+
+	ntcctrl_pins_default: ntcctrl_pins_default {
+	};
+
+	ntc_switch1_ctrl_high: ntc_switch1_ctrl_high {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO23__FUNC_GPIO23>;
+			slew-rate = <1>;//0:input direction 1:output direction
+			output-high;
+		};
+	};
+
+	ntc_switch1_ctrl_low: ntc_switch1_ctrl_low {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO23__FUNC_GPIO23>;
+			slew-rate = <1>;
+			output-low;
+		};
+	};
+
+};
+
+&tboard_thermistor1 {
+	compatible = "mediatek,mtboard-thermistor1";
+	io-channels = <&auxadc 1>;
+	io-channel-names = "thermistor-ch0";
+};
+
+&odm {
+tboard_thermistor8: thermal-sensor8 {
+		compatible = "mediatek,mtboard-thermistor8";
+		io-channels = <&auxadc 3>;
+		io-channel-names = "thermistor-ch1";
+	};
+	tboard_thermistor9: thermal-sensor9 {
+		compatible = "mediatek,mtboard-thermistor9";
+		io-channels = <&auxadc 3>;
+		io-channel-names = "thermistor-ch3";
+	};
+	tboard_thermistor7: thermal-sensor7 {
+		compatible = "mediatek,mtboard-thermistor7";
+		io-channels = <&auxadc 1>;
+		io-channel-names = "thermistor-ch4";
+	};
+	oplus_tempntc: oplus_tempntc {
+ 		compatible = "oplus-tempntc";
+		ntc_switch_gpio_number = <1>;
+ 		ntc_switch1_gpio = <&pio 23 0>;
+ 		io-channels = <&auxadc 1>,
+				<&auxadc 3>;
+ 		io-channel-names = "auxadc1-flash_or_BB_v",
+ 					"auxadc3-pa_or_charge_v";
+ 		pinctrl-names = "default",
+			"ntc_switch1_ctrl_high",
+ 			"ntc_switch1_ctrl_low";
+ 		pinctrl-0 = <&ntcctrl_pins_default>;
+ 		pinctrl-1 = <&ntc_switch1_ctrl_high>;
+ 		pinctrl-2 = <&ntc_switch1_ctrl_low>;
+ 		status = "okay";
+ 	};
+};
+
+&soc {
+	flash_led {
+		compatible = "oplus,flash-led-temp";
+		ntc_switch_gpio21 = <&pio 21 0>;
+		ntc_switch_gpio23 = <&pio 23 0>;
+		pinctrl-names = "default",
+				"ntc_switch_subboard",
+				"ntc_switch_usbtemp_r",
+				"ntc_switch_charge_ic",
+				"ntc_switch_batt_id",
+				"ntc_switch_usb_btb";
+		pinctrl-0 = <&ntc_switch_default>;
+		pinctrl-1 = <&ntc_switch_subboard>;
+		pinctrl-2 = <&ntc_switch_usbtemp_r>;
+		pinctrl-3 = <&ntc_switch_charge_ic>;
+		pinctrl-4 = <&ntc_switch_batt_id>;
+		pinctrl-5 = <&ntc_switch_usb_btb>;
+
+		status = "okay";
+	};
+};
+
+&pio {
+    ntc_switch_default:ntc_switch_default{
+    };
+    ntc_switch_subboard:ntc_switch_subboard{
+        pins_cmd_dat {
+			pinmux = <PINMUX_GPIO21__FUNC_GPIO21>;
+			slew-rate = <1>;
+			output-low;
+		};
+    };
+    ntc_switch_usbtemp_r:ntc_switch_usbtemp_r{
+        pins_cmd_dat {
+			pinmux = <PINMUX_GPIO21__FUNC_GPIO21>;
+			slew-rate = <1>;
+			output-high;
+		};
+    };
+    ntc_switch_charge_ic:ntc_switch_charge_ic{
+        pins_cmd_dat {
+			pinmux = <PINMUX_GPIO21__FUNC_GPIO21>;
+			slew-rate = <1>;
+			output-high;
+		};
+    };
+    ntc_switch_batt_id:ntc_switch_batt_id{
+        pins_cmd_dat {
+			pinmux = <PINMUX_GPIO23__FUNC_GPIO23>;
+			slew-rate = <1>;
+			output-low;
+		};
+    };
+	ntc_switch_usb_btb:ntc_switch_usb_btb{
+        pins_cmd_dat {
+			pinmux = <PINMUX_GPIO23__FUNC_GPIO23>;
+			slew-rate = <1>;
+			output-low;
+		};
+    };
+};

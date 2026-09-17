@@ -1,0 +1,233 @@
+			oplus,dsi-off-command = [
+				39 00 00 00 0A 00 01 28
+				39 00 00 00 96 00 01 10
+			];
+			oplus,dsi-set-backlight-command = [
+				39 00 00 00 00 00 03 51 00 00
+			];
+			oplus,dsi-aod-on-command = [
+				39 00 00 40 00 00 04 FF 5A A5 00
+				39 00 00 00 10 00 02 39 00
+				39 00 00 00 00 00 05 51 0D BB 03 DD
+			];
+			oplus,dsi-aod-high-mode-command = [
+				39 00 00 40 00 00 04 FF 5A A5 00
+				39 00 00 00 00 00 05 51 0D BB 03 DD
+			];
+			oplus,dsi-aod-low-mode-command = [
+				39 00 00 40 00 00 04 FF 5A A5 00
+				39 00 00 00 00 00 05 51 0D BB 01 CA
+			];
+			oplus,dsi-lhbm-pressed-icon-gamma-command = [
+			];
+			oplus,dsi-lhbm-pressed-icon-grayscale-command = [
+			];
+			oplus,dsi-lhbm-pressed-icon-on-command = [
+			];
+			oplus,dsi-lhbm-pressed-icon-on-pwm-command = [
+			];
+			oplus,dsi-lhbm-pressed-icon-off-command = [
+			];
+			oplus,dsi-panel-spr-on-command = [
+				39 00 00 40 00 00 04 FF 5A A5 14
+				15 00 00 40 00 00 02 82 01	//SPR IN AP ON
+				39 00 00 40 00 00 04 FF 5A A5 14
+				15 00 00 40 00 00 02 80 00	//DDIC  SPR  OFF
+				39 00 00 40 00 00 04 FF 5A A5 07
+				39 00 00 00 00 00 03 8B 21 E0	//切pps table
+			];
+			oplus,dsi-panel-spr-off-command = [
+				39 00 00 40 00 00 04 FF 5A A5 14
+				15 00 00 40 00 00 02 82 00	//SPR IN AP OFF
+				39 00 00 40 00 00 04 FF 5A A5 14
+				15 00 00 40 00 00 02 80 01	//DDIC  SPR  ON
+				39 00 00 40 00 00 04 FF 5A A5 07
+				39 00 00 00 00 00 03 8B 21 A0	//切pps table
+			];
+			oplus,dsi-panel-btb-switch-command = [
+				39 00 00 00 00 00 04 FF 5A A5 1D
+			];
+			oplus,dsi-panel-cmd-default-switch-page-command = [
+				39 00 00 00 00 00 04 FF 5A A5 00
+			];
+			oplus,dsi-panel-demura-dbv-mode0-command = [
+			];
+			oplus,dsi-panel-demura-dbv-mode1-command = [
+			];
+			oplus,dsi-panel-demura-dbv-mode2-command = [
+			];
+			oplus,dsi-set-seed-natural-command = [
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				39 00 00 40 00 00 02 81 00
+				39 00 00 40 00 00 02 80 A9
+				39 00 00 40 00 00 02 85 10
+				39 00 00 40 00 00 02 9A 40
+				39 00 00 40 00 00 02 9B 01
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 00 00 00 1F C3 FF FE 07 0F BF FF BF AA AA AA FE AA AA AA B5 FF AA AA AA AA FF AA AA AA AA FF AA AA AA AA
+			];
+			oplus,dsi-set-seed-vivid-command = [
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				39 00 00 40 00 00 02 81 00
+				39 00 00 40 00 00 02 80 A9
+				39 00 00 40 00 00 02 85 10
+				39 00 00 40 00 00 02 9A 40
+				39 00 00 40 00 00 02 9B 01
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 00 00 00 1F C3 FF FE 43 4C FF FF FF F9 F9 F9 FE F9 F9 F9 E9 FF F9 F9 F9 F9 FF F9 F9 F9 F9 FF F9 F9 F9 F9
+			];
+			oplus,dsi-set-seed-expert-command = [
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				39 00 00 40 00 00 02 81 00
+				39 00 00 40 00 00 02 80 A9
+				39 00 00 40 00 00 02 85 10
+				39 00 00 40 00 00 02 9A 40
+				39 00 00 40 00 00 02 9B 01
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 00 00 00 1F C3 FF FE 07 0F BF FF BF AA AA AA FE AA AA AA B5 FF AA AA AA AA FF AA AA AA AA FF AA AA AA AA
+			];
+			oplus,dsi-switch-hbm-apl-off-command = [
+			];
+			oplus,dsi-switch-hbm-apl-on-command = [
+			];
+			oplus,dsi-set-uir-seed-vivid-command = [
+				/* Loading On 130%~200%*/
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				15 00 00 40 00 00 02 80 A9
+				15 00 00 40 00 00 02 85 00
+				15 00 00 40 00 00 02 9A 40
+				15 00 00 40 00 00 02 9B 0D
+				15 00 00 40 00 00 02 81 12
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 40 00 00 1F C3 FF FF FF FF F9 FF F9 F9 F9 F9 FE F9 F9 F9 E9 FF F9 F9 F9 F9 FF F9 F9 F9 F9 FF F9 F9 F9 F9
+				39 00 00 00 00 00 04 FF 5A A5 00
+			];
+			oplus,dsi-set-uir-seed-expert-command = [
+				/* Loading On 100%~200%*/
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				15 00 00 40 00 00 02 80 A9
+				15 00 00 40 00 00 02 85 00
+				15 00 00 40 00 00 02 9A 40
+				15 00 00 40 00 00 02 9B 0D
+				15 00 00 40 00 00 02 81 12
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 40 00 00 1F C3 FF FF FF FF AA FF AA AA AA AA FE AA AA AA B5 FF AA AA AA AA FF AA AA AA AA FF AA AA AA AA
+				39 00 00 00 00 00 04 FF 5A A5 00
+			];
+			oplus,dsi-set-uir-seed-natural-command = [
+				/* Loading On 110%~200%*/
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				15 00 00 40 00 00 02 80 A9
+				15 00 00 40 00 00 02 85 00
+				15 00 00 40 00 00 02 9A 40
+				15 00 00 40 00 00 02 9B 0D
+				15 00 00 40 00 00 02 81 12
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 40 00 00 1F C3 FF FF FF FF AA FF AA AA AA AA FE AA AA AA B5 FF AA AA AA AA FF AA AA AA AA FF AA AA AA AA
+				39 00 00 00 00 00 04 FF 5A A5 00
+			];
+			oplus,dsi-set-uir-on-seed-vivid-command = [
+				/* Loading On 130%~200%*/
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				15 00 00 40 00 00 02 80 A9
+				15 00 00 40 00 00 02 85 00
+				15 00 00 40 00 00 02 9A 40
+				15 00 00 40 00 00 02 9B 0D
+				15 00 00 40 00 00 02 81 12
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 40 00 00 1F C3 FF FF FF FF F9 FF F9 F9 F9 F9 FE F9 F9 F9 E9 FF F9 F9 F9 F9 FF F9 F9 F9 F9 FF F9 F9 F9 F9
+				39 00 00 00 00 00 04 FF 5A A5 00
+			];
+			oplus,dsi-set-uir-on-seed-expert-command = [
+				/* Loading On 100%~200%*/
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				15 00 00 40 00 00 02 80 A9
+				15 00 00 40 00 00 02 85 00
+				15 00 00 40 00 00 02 9A 40
+				15 00 00 40 00 00 02 9B 0D
+				15 00 00 40 00 00 02 81 12
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 40 00 00 1F C3 FF FF FF FF AA FF AA AA AA AA FE AA AA AA B5 FF AA AA AA AA FF AA AA AA AA FF AA AA AA AA
+				39 00 00 00 00 00 04 FF 5A A5 00
+			];
+			oplus,dsi-set-uir-on-seed-natural-command = [
+				/* Loading On 110%~200%*/
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				15 00 00 40 00 00 02 80 A9
+				15 00 00 40 00 00 02 85 00
+				15 00 00 40 00 00 02 9A 40
+				15 00 00 40 00 00 02 9B 0D
+				15 00 00 40 00 00 02 81 12
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 40 00 00 1F C3 FF FF FF FF AA FF AA AA AA AA FE AA AA AA B5 FF AA AA AA AA FF AA AA AA AA FF AA AA AA AA
+				39 00 00 00 00 00 04 FF 5A A5 00
+			];
+			oplus,dsi-set-uir-off-seed-vivid-command = [
+				/* Loading On 130%*/
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				15 00 00 40 00 00 02 80 A9
+				15 00 00 40 00 00 02 85 10
+				15 00 00 40 00 00 02 9A 40
+				15 00 00 40 00 00 02 9B 01
+				15 00 00 40 00 00 02 81 14
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 40 00 00 1F C3 FF FE 43 4C FF FF FF F9 F9 F9 FE F9 F9 F9 E9 FF F9 F9 F9 F9 FF F9 F9 F9 F9 FF F9 F9 F9 F9
+				39 00 00 00 00 00 04 FF 5A A5 00
+			];
+			oplus,dsi-set-uir-off-seed-expert-command = [
+				/* Loading On 100%*/
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				15 00 00 40 00 00 02 80 A9
+				15 00 00 40 00 00 02 85 10
+				15 00 00 40 00 00 02 9A 40
+				15 00 00 40 00 00 02 9B 01
+				15 00 00 40 00 00 02 81 14
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 40 00 00 1F C3 FF FE 07 0F BF FF BF AA AA AA FE AA AA AA B5 FF AA AA AA AA FF AA AA AA AA FF AA AA AA AA
+				39 00 00 00 00 00 04 FF 5A A5 00
+			];
+			oplus,dsi-set-uir-off-seed-natural-command = [
+				/* Loading On 110%*/
+				39 00 00 40 00 00 04 FF 5A A5 1E
+				15 00 00 40 00 00 02 80 A9
+				15 00 00 40 00 00 02 85 10
+				15 00 00 40 00 00 02 9A 40
+				15 00 00 40 00 00 02 9B 01
+				15 00 00 40 00 00 02 81 14
+				39 00 00 40 00 00 04 FF 5A A5 1F
+				39 00 00 40 00 00 1F C3 FF FE 07 0F BF FF BF AA AA AA FE AA AA AA B5 FF AA AA AA AA FF AA AA AA AA FF AA AA AA AA
+				39 00 00 00 00 00 04 FF 5A A5 00
+			];
+			/* DBI config */
+			oplus,is-support-dbi;
+			oplus,dsi-off-command-state = "dsi_lp_mode";
+			oplus,dsi-set-backlight-command-state = "dsi_hs_mode";
+			oplus,dsi-aod-on-command-state = "dsi_ls_mode";
+			oplus,dsi-aod-high-mode-command-state = "dsi_ls_mode";
+			oplus,dsi-aod-low-mode-command-state = "dsi_ls_mode";
+			oplus,dsi-lhbm-pressed-icon-on-command-state = "dsi_hs_mode";
+			oplus,dsi-lhbm-pressed-icon-on-pwm-command-state = "dsi_hs_mode";
+			oplus,dsi-lhbm-pressed-icon-off-command-state = "dsi_hs_mode";
+			oplus,dsi-lhbm-pressed-icon-gamma-command-state = "dsi_hs_mode";
+			oplus,dsi-lhbm-pressed-icon-grayscale-command-state = "dsi_hs_mode";
+			oplus,dsi-panel-spr-on-command-state = "dsi_hs_mode";
+			oplus,dsi-panel-spr-off-command-state = "dsi_hs_mode";
+			oplus,dsi-panel-btb-switch-command-state = "dsi_hs_mode";
+			oplus,dsi-panel-cmd-default-switch-page-command-state = "dsi_hs_mode";
+			oplus,dsi-panel-demura-dbv-mode0-command-state = "dsi_hs_mode";
+			oplus,dsi-panel-demura-dbv-mode1-command-state = "dsi_hs_mode";
+			oplus,dsi-panel-demura-dbv-mode2-command-state = "dsi_hs_mode";
+			oplus,dsi-set-seed-natural-command-state = "dsi_hs_mode";
+			oplus,dsi-set-seed-vivid-command-state = "dsi_hs_mode";
+			oplus,dsi-set-seed-expert-command-state = "dsi_hs_mode";
+			oplus,dsi-switch-hbm-apl-off-command-state = "dsi_hs_mode";
+			oplus,dsi-switch-hbm-apl-on-command-state = "dsi_hs_mode";
+			oplus,dsi-set-uir-seed-vivid-command-state = "dsi_hs_mode";
+			oplus,dsi-set-uir-seed-expert-command-state = "dsi_hs_mode";
+			oplus,dsi-set-uir-seed-natural-command-state = "dsi_hs_mode";
+			oplus,dsi-set-uir-on-seed-vivid-command-state = "dsi_hs_mode";
+			oplus,dsi-set-uir-on-seed-expert-command-state = "dsi_hs_mode";
+			oplus,dsi-set-uir-on-seed-natural-command-state = "dsi_hs_mode";
+			oplus,dsi-set-uir-off-seed-vivid-command-state = "dsi_hs_mode";
+			oplus,dsi-set-uir-off-seed-expert-command-state = "dsi_hs_mode";
+			oplus,dsi-set-uir-off-seed-natural-command-state = "dsi_hs_mode";

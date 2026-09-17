@@ -1,0 +1,8 @@
+#ifndef _OPLUS_UNISOC_SMEM_H_
+#define _OPLUS_UNISOC_SMEM_H_
+
+#define SMEM_ADDR 0xFEF70000
+#define MAX_SMEM_SIZE 2*1024*1024
+#define NUM_SMEM_ENTRIES 32
+
+#endif

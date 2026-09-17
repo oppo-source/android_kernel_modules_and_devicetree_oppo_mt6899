@@ -1,0 +1,162 @@
+&lk_charger {
+	/* sc83107 start*/
+	support_boost_sc83107;
+	sc83107_i2c_id = <10>;
+	sc83107_irq_gpio = <216>;
+	/* sc83107 end*/
+};
+
+&oplus_chg_core {
+	oplus-boost {
+		sc83107_boost_groups: oplus,boost_groups {
+			functions = <
+				OPLUS_IC_FUNC_INIT
+				OPLUS_IC_FUNC_EXIT
+				OPLUS_IC_FUNC_REG_DUMP
+				OPLUS_IC_FUNC_SMT_TEST
+				OPLUS_IC_FUNC_BOOST_SET_CV
+				OPLUS_IC_FUNC_BOOST_ENABLE_OTG_MODE
+				OPLUS_IC_FUNC_BOOST_SET_WORK_MODE
+				OPLUS_IC_FUNC_BOOST_SET_BCL_RATE
+				OPLUS_IC_FUNC_BOOST_SET_BCL_VOL
+				OPLUS_IC_FUNC_BOOST_GET_IN_CV_MODE
+				OPLUS_IC_FUNC_BOOST_GET_CV
+				OPLUS_IC_FUNC_BOOST_IS_SUSPEND
+				OPLUS_IC_FUNC_BOOST_SET_SUSPEND_RESUME_CV
+			>;
+			virqs = <
+				OPLUS_IC_VIRQ_ERR
+				OPLUS_IC_VIRQ_ONLINE
+				OPLUS_IC_VIRQ_OFFLINE
+			>;
+		};
+	};
+};
+
+&soc {
+	oplus_virtual_boost: oplus,virtual_boost {
+		compatible = "oplus,virtual_boost";
+		oplus,boost_ic = <&oplus_sc83107_boost>;
+		oplus,boost_ic_index = <0>;
+		oplus,boost_ic_func_group = <&sc83107_boost_groups>;
+		oplus,ic_func_group = <&sc83107_boost_groups>;
+
+		oplus,ic_type = <OPLUS_CHG_IC_VIRTUAL_BOOST>;
+		oplus,ic_index = <0>;
+	};
+
+	oplus_dischg_boost: oplus,dischg_boost {
+		compatible = "oplus,dischg_boost";
+		oplus,boost_ic = <&oplus_virtual_boost>;
+
+		oplus_boost,ic_type = <HYBRID_BOOST>;
+		oplus_boost,init-cv-mv = <3100>;
+		oplus_boost,plugin-cv-mv = <3000>;
+		oplus_boost,plugout-cv-mv = <3100>;
+		oplus_boost,suspend-cv-mv = <3000>;
+		oplus_boost,resume-cv-mv = <3100>;
+		oplus_boost,normalchg-cv-mv = <3000>;
+		oplus_boost,fastchg-cv-mv = <3000>;
+	};
+};
+
+&i2c10 {
+	status = "okay";
+	clock-frequency = <400000>;
+	sc83107-charger@69s {
+		compatible = "oplus,sc83107";
+		reg = <0x69>;
+		status = "okay";
+
+		oplus,sc83107,irq-gpio = <&pio 216 0x00>;
+		interrupt-parent = <&pio>;
+		interrupts = <216 0>;
+
+		pinctrl-names = "boost_inter_active", "boost_inter_sleep";
+		pinctrl-0 = <&boost_inter_active>;
+		pinctrl-1 = <&boost_inter_sleep>;
+
+		oplus,sc83107,operation-mode = <0>;/*0: Auto Hybrid Boost Bypass 1: Force Bypass*/
+		oplus,sc83107,freq = <0>; /*0: 1MHZ 1: 700KHZ*/
+		oplus,sc83107,otg-mode = <0>; /*0:disable 1:enable*/
+		oplus,sc83107,wdt-timeout = <0>; /*0:disable, 1:0.5s, 2:1s, 3:2s,
+							4:20s, 5:40s, 6:80s, 7:160s*/
+		oplus,sc83107,vout-ovp-dis = <0>; /*0:enable 1:disable*/
+		oplus,sc83107,current-limit-dis = <0>; /*0:enable 1:disable*/
+
+		oplus_sc83107_boost: oplus,sc83107_boost {
+			oplus,ic_type = <OPLUS_CHG_IC_BOOST>;
+			oplus,ic_index = <0>;
+			oplus,ic_func_group = <&sc83107_boost_groups>;
+		};
+	};
+};
+
+&pio {
+	boost_inter_active: boost_inter_active {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO216__FUNC_GPIO216>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
+	boost_inter_sleep: boost_inter_sleep {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO216__FUNC_GPIO216>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+};
+
+&uart0 {
+	pinctrl-names = "uart0_rx_gpio", "uart0_tx_gpio";
+	pinctrl-0 = <&uart0_rx_gpio_input>;
+	pinctrl-1 = <&uart0_tx_gpio_input>;
+	status = "okay";
+
+	txpin = <160>;
+	rxpin = <161>;
+};
+
+&pio {
+	uart0_rx_gpio_input: uart0_rx_gpio {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO161__FUNC_GPIO161>;
+			input-enable;
+			bias-disable;
+		};
+	};
+
+	uart0_tx_gpio_input: uart0_tx_gpio {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO160__FUNC_GPIO160>;
+			input-enable;
+			bias-disable;
+		};
+	};
+};
+
+&ssusb {
+	maximum-speed = "high-speed";
+};
+
+&u2port0 {
+	mediatek,eye-vrt = <7>;
+	mediatek,eye-term = <7>;
+	mediatek,rev6 = <3>;
+	mediatek,eye-vrt-host = <7>;
+	mediatek,eye-term-host = <7>;
+	mediatek,rev6-host = <3>;
+	mediatek,discth = <0xb>;
+};
+
+&mt6379_typec {
+	pd-data {
+		pd,source-pdo-data = <0x000190c8>; /* Fixed5V2A */
+		pd,charging-policy = <0>;
+		pd,sink-pdo-size = <3>;
+		pd,sink-pdo-data = <0x000190c8 0x0002d096 0xc0dc1e64>;
+	};
+};

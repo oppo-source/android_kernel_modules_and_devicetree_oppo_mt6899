@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+* Copyright (C) 2025 Oplus. All rights reserved.
+*/
+#include "../oplus_chg.h"
+#include <dt-bindings/iio/mt635x-auxadc.h>
+#include <dt-bindings/pinctrl/mt6373-pinfunc.h>
+#include <dt-bindings/pinctrl/mt65xx.h>
+#include <dt-bindings/mfd/mt6375.h>
+#include <dt-bindings/iio/adc/mediatek,mt6375_auxadc.h>
+#include <dt-bindings/iio/adc/mediatek,mt6375_adc.h>
+#include "oplus-chg-25341-wired-eu.dtsi"
+#include "oplus-chg-25341-bat-eu.dtsi"
+#include "oplus-chg-25341-dischg.dtsi"
+
+&soc {
+	oplus,chg_gki {
+		compatible = "oplus,chg-gki";
+	};
+};
+
+&mtk_gauge {
+	/* compensate The resistance of PCB */
+	com-fg-meter-resistance = <(-20)>;
+	#include "bat_setting/mt6899_battery_prop_dim2_ext_lychee2_eu.dtsi"
+	#include "bat_setting/mt6899_battery_table_25341_eu.dtsi"
+};
+
+&soc {
+	oplus_cpa: oplus,cpa {
+		compatible = "oplus,cpa";
+		oplus,protocol_list = <CHG_PROTOCOL_VOOC 80
+				       CHG_PROTOCOL_PPS 55
+				       CHG_PROTOCOL_PD 18
+				       CHG_PROTOCOL_QC 18>;
+		oplus,default_protocol_list = <
+					       CHG_PROTOCOL_VOOC
+					       CHG_PROTOCOL_PPS
+					       CHG_PROTOCOL_PD>;
+	};
+};
+

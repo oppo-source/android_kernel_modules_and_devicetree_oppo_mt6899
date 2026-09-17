@@ -1,0 +1,181 @@
+// SPDX-License-Identifier: GPL-2.0
+/* Copyright (c) 2020 MediaTek Inc. */
+#include <dt-bindings/pinctrl/mt6373-pinfunc.h>
+
+//&mt6681_pmic {
+//	status = "disabled";
+//};
+
+&scp_i2c1 {
+	/delete-node/ mt6681_pmic;
+	/delete-node/ regulators;
+	/delete-node/ mt6681_efuse;
+	/delete-node/ mt6681_auxadc;
+	/delete-node/ mt6681_accdet;
+};
+
+&mt6373_pio {
+	tfa98xx_gpio_L: tfa98xx_gpio_L {
+		pins_cmd_dat {
+			pinmux = <PINMUX_MT6373_GPIO12__FUNC_GPIO12>;
+			output-low;
+		};
+	};
+
+	tfa98xx_gpio_R: tfa98xx_gpio_R {
+		pins_cmd_dat {
+			pinmux = <PINMUX_MT6373_GPIO13__FUNC_GPIO13>;
+			output-low;
+		};
+	};
+};
+
+&i2c6 {
+	clock-frequency = <400000>;
+
+	tfa98xx_L: tfa98xx@34{
+		compatible = "tfa,tfa98xx-v6";
+		reg = <0x34>;
+		reset-gpio = <&mt6373_pio 12 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&tfa98xx_gpio_L>;
+		tfa_min_range = <5300>;
+		tfa_max_range = <7500>;
+		f0_range_min = <200>;
+		f0_range_max = <2000>;
+		is_use_freq;
+		reset-polarity = <0>;
+		tfa98xx_vdd-supply = <&mt6373_vrfio18_aif>;
+		channel-config = <1>;
+		status = "okay";
+	};
+
+	tfa98xx_R: tfa98xx@35{
+		compatible = "tfa,tfa98xx-v6";
+		reg = <0x35>;
+		reset-gpio = <&mt6373_pio 13 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&tfa98xx_gpio_R>;
+		tfa_min_range = <5300>;
+		tfa_max_range = <7500>;
+		f0_range_min = <200>;
+		f0_range_max = <2000>;
+		is_use_freq;
+		reset-polarity = <0>;
+		channel-config = <2>;
+		status = "okay";
+	};
+
+};
+
+&audio_extend {
+	//for nxp speaker
+	oplus,speaker-vendor = "nxp";
+	oplus,speaker-i2s-id = <9>;
+	oplus,speaker-i2s-id-in = <8>;
+	oplus,speaker-codec-name = "tfa98xx-v6.6-0034","tfa98xx-v6.6-0035";
+	oplus,speaker-codec-dai-name = "tfa98xx-v6-aif-6-34","tfa98xx-v6-aif-6-35";
+	oplus,spk-i2s-index = <25 24>;
+};
+
+&sound {
+//	mtk_spk_i2s_out = <3>;
+//	mtk_spk_i2s_in = <9>;
+	dmic_vdd-supply = <&mt6373_vaud18>;
+	dmic_gpio_supply = <&pio 22 0>;
+	oplus,dmic_supply_by_board = <25>;
+	mediatek,speaker-codec {
+		sound-dai = <&tfa98xx_L>, <&tfa98xx_R>;
+	};
+};
+&afe {
+	mediatek,ap-dmic = <1>; /* using apdmic */
+};
+
+&aud_gpio_ap_dmic_off {
+	pins-cmd1-dat {
+		pinmux = <PINMUX_GPIO178__FUNC_GPIO178>;
+		input-enable;
+		bias-pull-down;
+		drive-strength = <2>;
+	};
+	pins-cmd2-dat {
+		pinmux = <PINMUX_GPIO179__FUNC_GPIO179>;
+		input-enable;
+		bias-pull-down;
+	};
+};
+
+&aud_gpio_ap_dmic_on {
+	pins-cmd1-dat {
+		pinmux = <PINMUX_GPIO178__FUNC_DMIC_CLK>;
+		input-schmitt-enable;
+		bias-disable;
+		drive-strength = <2>;
+	};
+	pins-cmd2-dat {
+		pinmux = <PINMUX_GPIO179__FUNC_DMIC_DAT>;
+		input-schmitt-enable;
+		bias-disable;
+	};
+};
+
+&aud_gpio_ap_dmic56_on {
+	pins-cmd1-dat {
+		pinmux = <PINMUX_GPIO25__FUNC_DMIC2_CLK>;
+		input-schmitt-enable;
+		bias-disable;
+	};
+	pins-cmd2-dat {
+		pinmux = <PINMUX_GPIO26__FUNC_DMIC2_DAT>;
+		input-schmitt-enable;
+		bias-disable;
+	};
+};
+
+&aud_gpio_ap_dmic56_off {
+	pins-cmd1-dat {
+		pinmux = <PINMUX_GPIO25__FUNC_GPIO25>;
+		input-enable;
+		bias-pull-down;
+	};
+	pins-cmd2-dat {
+		pinmux = <PINMUX_GPIO26__FUNC_GPIO26>;
+		input-enable;
+		bias-pull-down;
+	};
+};
+
+&vow_scp_dmic_dat_off {
+	pins-cmd1-dat {
+		pinmux = <PINMUX_GPIO179__FUNC_GPIO179>;
+		input-enable;
+		bias-pull-down;
+	};
+};
+
+&vow_scp_dmic_dat_on {
+	pins-cmd1-dat {
+		pinmux = <PINMUX_GPIO179__FUNC_SCP_DMIC_DAT>;
+		input-schmitt-enable;
+		bias-disable;
+	};
+};
+
+&vow_scp_dmic_clk_off {
+	pins-cmd1-dat {
+		pinmux = <PINMUX_GPIO178__FUNC_GPIO178>;
+		input-enable;
+		bias-pull-down;
+		drive-strength = <2>;
+	};
+};
+
+&vow_scp_dmic_clk_on {
+	pins-cmd1-dat {
+		pinmux = <PINMUX_GPIO178__FUNC_SCP_DMIC_CLK>;
+		input-schmitt-enable;
+		bias-disable;
+		drive-strength = <2>;
+	};
+};

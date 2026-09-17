@@ -1,0 +1,10 @@
+config OPLUS_FEATURE_WQ_DYNPRIO
+    tristate "workqueue dynamic priority"
+    default n
+    help
+      define this config to modify workqueue priority for gki.
+
+config OPLUS_FEATURE_STORAGE_WQ_DYNAMIC_PRIORITY_UNISOC
+   tristate "config oplus_bsp_storage_io_metrics"
+   help
+     define this config to compile oplus_bsp_storage_io_metrics for device register
